@@ -53,7 +53,7 @@ export function Site() {
         </Link>
         <button className="mobile-menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? 'primary-nav is-open' : 'primary-nav'} aria-label="Main navigation">
-          {links.map(([href, key]) => <Link key={href} href={href} className={pathname === href || (href === '/programs' && pathname.startsWith('/programs')) ? 'nav-link active' : 'nav-link'}>{key === 'programs' ? (language === 'fr' ? 'Nos actions' : language === 'rw' ? 'Ibikorwa byacu' : 'Our Work') : nav[key]}</Link>)}
+          {links.map(([href, key]) => <Link key={href} href={href} className={pathname === href || (href === '/programs' && pathname.startsWith('/programs')) ? 'nav-link active' : 'nav-link'}>{key === 'programs' ? (language === 'fr' ? 'Nos actions' : language === 'rw' ? 'Ibikorwa byacu' : 'Program') : nav[key]}</Link>)}
           
           <Link href="/donate" className="button button-small button-gold">{nav.donate}<ArrowUpRight aria-hidden="true" /></Link>
         </nav>
