@@ -45,7 +45,6 @@ export function Site() {
 
   return (
     <div className="site" lang={language}>
-      <div className="proposal-bar"><span className="proposal-dot" />{nav.notice}<Link href="/about#registration">{language === 'fr' ? 'En savoir plus' : language === 'rw' ? 'Menya byinshi' : 'Learn more'}</Link></div>
       <header className="site-header">
         <Link className="brand" href="/" aria-label="AGASEKE Community home">
           <Image src="/agaseke-logo-source.png" alt="AGASEKE Community — Together We Heal, Grow and Belong" width={68} height={68} priority />
