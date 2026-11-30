@@ -173,10 +173,44 @@ function ResourcesPage({ t }: { t: Copy }) {
 }
 
 function GalleryPage() {
+  const [active, setActive] = useState<number | null>(null)
   const photos = [
-    ['/community-gathering.png', 'Community members sharing a conversation', 'COMMUNITY'], ['/agaseke-weaving.png', 'Hands weaving a traditional Agaseke basket', 'CRAFT & CULTURE'], ['/community-support.png', 'A community member and caregiver in conversation', 'CONNECTION'],
+    {src:'/community-gathering.png',title:'Community & connection',alt:'Illustration of community members sharing a conversation'},
+    {src:'/agaseke-weaving.png',title:'Culture & resilience',alt:'Illustration of traditional Agaseke basket weaving'},
+    {src:'/community-support.png',title:'Care & belonging',alt:'Illustration of community support'},
   ]
-  return <main><PageHero eyebrow="GALLERY" title="Small moments. Shared strength." description="Images are illustrative editorial assets for this preview, not documentary evidence of AGASEKE Community programmes." image="/community-gathering.png" alt="Community members in a gathering" /><section className="section-space page-width"><div className="gallery-grid">{photos.map(([src, alt, label]) => <figure key={src}><div className="gallery-image"><Image src={src} alt={alt} fill sizes="(max-width: 700px) 100vw, 33vw" className="cover-image" /></div><figcaption><span>{label}</span>{alt}</figcaption></figure>)}</div><p className="gallery-note">Photographs are illustrative generated assets for this prototype. Replace them with consent-approved, authentic images before public launch.</p></section></main>
+  useEffect(()=>{if(active===null)return;const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setActive(null);if(e.key==='ArrowRight')setActive(i=>i===null?null:(i+1)%photos.length);if(e.key==='ArrowLeft')setActive(i=>i===null?null:(i+photos.length-1)%photos.length)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[active,photos.length])
+  return <main className="ag-gallery">
+    <style>{`
+      .ag-gallery{background:#07543f;color:white;padding:64px 0 88px}
+      .ag-gallery h1,.ag-gallery h2{font-family:inherit;color:white}
+      .ag-gallery-heading{max-width:620px;margin-bottom:56px}
+      .ag-gallery-heading h1{font-size:clamp(36px,5vw,64px);line-height:1.1;margin:0 0 14px;font-weight:650}
+      .ag-gallery-heading p{color:#e2eee8;font-size:15px;line-height:1.7}
+      .ag-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 7%;align-items:start}
+      .ag-gallery-item:nth-child(even){margin-top:76px}
+      .ag-gallery-photo{position:relative;display:block;width:100%;aspect-ratio:5/4;border:0;border-radius:24px;overflow:hidden;background:#164d40;cursor:zoom-in}
+      .ag-gallery-item:nth-child(even) .ag-gallery-photo{aspect-ratio:4/5}
+      .ag-gallery-photo img{object-fit:cover;transition:transform .4s ease}
+      .ag-gallery-photo:hover img{transform:scale(1.035)}
+      .ag-gallery-item h2{font-size:clamp(20px,2.2vw,27px);font-weight:500;text-align:center;margin:22px 0 8px}
+      .ag-gallery-view{display:block;margin:auto;background:none;border:0;color:#f2cf77;text-decoration:underline;text-underline-offset:5px;cursor:pointer;font-size:13px}
+      .ag-gallery-note{color:#d7e6dd;font-size:13px;margin-top:48px}
+      .ag-lightbox{position:fixed;inset:0;z-index:9999;background:#071d17f5;display:flex;align-items:center;justify-content:center;padding:50px 20px}
+      .ag-lightbox-inner{width:min(90vw,1000px);text-align:center}
+      .ag-lightbox-image{position:relative;height:min(70vh,700px)}
+      .ag-lightbox-controls{display:flex;justify-content:center;gap:20px;margin-top:16px}
+      .ag-lightbox-controls button,.ag-lightbox-close{background:white;color:#07543f;border:0;border-radius:6px;padding:10px 16px;cursor:pointer}
+      .ag-lightbox-close{position:absolute;right:20px;top:20px}
+      @media(max-width:700px){.ag-gallery{padding:40px 0 56px}.ag-gallery-grid{grid-template-columns:1fr;gap:40px}.ag-gallery-item:nth-child(even){margin-top:0}.ag-gallery-item:nth-child(even) .ag-gallery-photo{aspect-ratio:5/4}.ag-gallery-heading{margin-bottom:32px}}
+    `}</style>
+    <div className="page-width">
+      <div className="ag-gallery-heading"><h1>Gallery</h1><p>Care, culture and community — the values that inspire AGASEKE.</p></div>
+      <div className="ag-gallery-grid">{photos.map((photo,i)=><article className="ag-gallery-item" key={photo.src}><button className="ag-gallery-photo" onClick={()=>setActive(i)} aria-label={'View '+photo.title}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:700px) 90vw, 45vw" /></button><h2>{photo.title}</h2><button className="ag-gallery-view" onClick={()=>setActive(i)}>View photo</button></article>)}</div>
+      <p className="ag-gallery-note">Images are illustrative and do not depict actual AGASEKE programme activities.</p>
+    </div>
+    {active!==null&&<div className="ag-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={()=>setActive(null)}><button autoFocus className="ag-lightbox-close" onClick={()=>setActive(null)}>Close</button><div className="ag-lightbox-inner" onClick={e=>e.stopPropagation()}><div className="ag-lightbox-image"><Image src={photos[active].src} alt={photos[active].alt} fill sizes="90vw" style={{objectFit:'contain'}} /></div><h2>{photos[active].title}</h2><div className="ag-lightbox-controls"><button onClick={()=>setActive((active+photos.length-1)%photos.length)}>Previous</button><button onClick={()=>setActive((active+1)%photos.length)}>Next</button></div></div></div>}
+  </main>
 }
 
 function InvolvedPage({ t }: { t: Copy }) {
