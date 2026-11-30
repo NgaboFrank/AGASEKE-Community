@@ -167,7 +167,35 @@ function ContactPage({ t, email, setEmail, formMessage, setFormMessage }: { t: C
 }
 
 function DonatePage({ t }: { t: Copy }) {
-  return <main><PageHero eyebrow="SUPPORT OUR MISSION" title="Help make a compassionate response possible." description="Every contribution should be handled with care, clear accountability and respect for the people it is intended to support." image="/agaseke-weaving.png" alt="Basket weaving as a symbol of shared effort" /><section className="section-space page-width donation-layout"><div><span className="eyebrow">A NOTE ON GIVING</span><h2>Responsible fundraising begins with transparency.</h2><p>AGASEKE Community is proposed and subject to registration approval. Public donation channels are not yet available in this preview. We will publish confirmed, secure ways to give after registration, financial controls and payment arrangements are in place.</p><p>The proposed five-year planning ceiling is $847,458, subject to validation, approval and reconciliation. It is not a current fundraising claim or a confirmed commitment.</p><Link href="/contact" className="button button-green">Discuss support or partnership<ArrowUpRight /></Link></div><aside className="donation-aside"><span className="status-tag">NO PAYMENT PROCESSING</span><h3>What support could help make possible</h3><ul className="editorial-list"><li>Connections to qualified mental health providers</li><li>Targeted assistance for eligible care-related costs</li><li>Family, caregiver and safeguarding support</li><li>Rehabilitation, education and livelihood pathways</li></ul><p>All activities depend on registration, confirmed funding, assessed need and partner capacity.</p></aside></section></main>
+  const [frequency, setFrequency] = useState('One-Time')
+  const [amount, setAmount] = useState('25')
+  const [custom, setCustom] = useState('')
+  const [donor, setDonor] = useState('Individual')
+  const [dedicate, setDedicate] = useState(false)
+  const [notice, setNotice] = useState(false)
+  const valid = Number(amount === 'other' ? custom : amount) > 0
+  const choice = (label: string, selected: boolean, action: () => void) => <button type="button" aria-pressed={selected} onClick={() => { action(); setNotice(false) }} style={{flex:1, minHeight:45, border:'1px solid #17483b', borderRadius:4, background:selected?'#e2eee8':'#fff', color:'#173b31', fontWeight:600, cursor:'pointer'}}>{label}</button>
+  return <main style={{background:'#fff',color:'#202820',padding:'56px 20px 72px'}}>
+    <div style={{maxWidth:380,margin:'0 auto',fontFamily:'inherit'}}>
+      <h1 style={{fontFamily:'inherit',fontSize:26,lineHeight:1.25,fontWeight:700,margin:'0 0 14px'}}>Support AGASEKE Community</h1>
+      <p style={{fontSize:15,lineHeight:1.65,margin:'0 0 16px'}}>Help build a Rwanda where people facing mental health challenges can access care, dignity and opportunities to thrive.</p>
+      <p style={{fontSize:14,lineHeight:1.6,margin:'0 0 24px',color:'#53645b'}}>Thank you for your support. Secure donation channels, including Mobile Money, will be available after registration and payment approval.</p>
+      <form onSubmit={e=>{e.preventDefault();setNotice(true)}} style={{display:'grid',gap:14}}>
+        <span style={{fontWeight:600}}>Frequency</span>
+        <div style={{display:'flex',gap:10}}>{['One-Time','Monthly'].map(v=><div key={v} style={{display:'flex',flex:1}}>{choice(v,frequency===v,()=>setFrequency(v))}</div>)}</div>
+        <span style={{fontWeight:600}}>Amount (USD)</span>
+        <div style={{display:'flex',gap:10}}>{['25','50','100'].map(v=><div key={v} style={{display:'flex',flex:1}}>{choice('$'+v,amount===v,()=>setAmount(v))}</div>)}</div>
+        <input aria-label="Other donation amount in USD" type="number" min="1" step="0.01" placeholder="$ Other" value={custom} onFocus={()=>setAmount('other')} onChange={e=>{setCustom(e.target.value);setAmount('other');setNotice(false)}} required={amount==='other'} style={{width:'100%',minHeight:45,border:'1px solid #17483b',borderRadius:4,textAlign:'center',background:amount==='other'?'#e2eee8':'#fff',color:'#173b31'}} />
+        <span style={{fontWeight:600}}>I am donating as</span>
+        <div style={{display:'flex',gap:10}}>{['Individual','Company'].map(v=><div key={v} style={{display:'flex',flex:1}}>{choice(v,donor===v,()=>setDonor(v))}</div>)}</div>
+        <label style={{display:'flex',alignItems:'center',gap:8,fontSize:14}}><input type="checkbox" checked={dedicate} onChange={e=>setDedicate(e.target.checked)} /> I would like to dedicate this gift.</label>
+        {dedicate && <input aria-label="Dedication name" placeholder="In honor of" style={{padding:12,border:'1px solid #17483b',borderRadius:4}} />}
+        <button type="submit" disabled={!valid} style={{background:'#07543F',color:'#fff',border:0,borderRadius:4,minHeight:46,fontWeight:700,cursor:valid?'pointer':'not-allowed',opacity:valid?1:.5}}>Donate</button>
+        {notice && <p role="status" style={{fontSize:14,lineHeight:1.6}}>Online donations are not yet available. No payment has been collected. <Link href="/contact" style={{textDecoration:'underline'}}>Contact us</Link> to discuss support.</p>}
+        <p style={{fontSize:12,color:'#53645b',lineHeight:1.5}}>Donation form preview. No payment is collected.</p>
+      </form>
+    </div>
+  </main>
 }
 
 function AdminPage({ t }: { t: Copy }) {
