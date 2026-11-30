@@ -126,7 +126,28 @@ function AboutPage({ t, language }: { t: Copy; language: Language }) {
 }
 
 function ProgramsPage({ t }: { t: Copy }) {
-  return <main><PageHero eyebrow="OUR PROGRAMMES" title={t.programsTitle} description="A connected model of care, protection, inclusion and empowerment — developed with families, communities and qualified partners." image="/community-gathering.png" alt="Community members share a thoughtful conversation" /><section className="section-space page-width"><div className="program-grid program-grid-large">{programs.map((item, index) => <ProgramCard key={item.slug} program={item} index={index} readMore={t.readMore} />)}</div><p className="clinical-notice"><strong>Clinical boundaries:</strong> {t.clinicalNotice}</p></section></main>
+  return <main style={{background:'#fff'}}>
+    <section className="page-width" style={{paddingTop:56,paddingBottom:32}}>
+      <h1 style={{fontFamily:'inherit',fontSize:'clamp(32px,4vw,48px)',fontWeight:700,lineHeight:1.15,marginBottom:16}}>Our Programmes</h1>
+      <p style={{maxWidth:760,fontSize:16,lineHeight:1.7,color:'#526158'}}>Our seven planned programmes aim to improve access to mental health care, protect vulnerable people, strengthen families and create opportunities for inclusion and sustainable livelihoods across Rwanda.</p>
+    </section>
+    <section className="page-width" style={{paddingBottom:56}}>
+      {programs.map((item,index)=><article key={item.slug} id={item.slug} style={{borderTop:'1px solid #e3e8e4',padding:'30px 0',display:'grid',gap:16}}>
+        <div style={{display:'flex',alignItems:'baseline',gap:14}}>
+          <span style={{fontSize:14,fontWeight:600,color:'#07543F',flexShrink:0}}>{String(index+1).padStart(2,'0')}</span>
+          <h2 style={{fontFamily:'inherit',fontSize:'clamp(21px,2.4vw,28px)',fontWeight:650,lineHeight:1.3,margin:0}}>{item.title}</h2>
+        </div>
+        <p style={{maxWidth:900,fontSize:15,lineHeight:1.75,margin:0}}>{item.overview}</p>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,280px),1fr))',gap:24,background:'#f7f8f6',padding:24,borderRadius:6}}>
+          <div><h3 style={{fontFamily:'inherit',fontSize:16,fontWeight:700,marginBottom:10}}>Objectives</h3><ul style={{listStyle:'disc',paddingLeft:20,display:'grid',gap:7,fontSize:14,lineHeight:1.6}}>{item.objectives.map(value=><li key={value}>{value}</li>)}</ul></div>
+          <div><h3 style={{fontFamily:'inherit',fontSize:16,fontWeight:700,marginBottom:10}}>Key activities</h3><ul style={{listStyle:'disc',paddingLeft:20,display:'grid',gap:7,fontSize:14,lineHeight:1.6}}>{item.activities.map(value=><li key={value}>{value}</li>)}</ul></div>
+        </div>
+        <div style={{fontSize:14,lineHeight:1.7,maxWidth:900}}><strong>Who we aim to support:</strong> {item.beneficiaries}<p style={{marginTop:8}}><strong>Expected outcome:</strong> {item.outcome}</p></div>
+      </article>)}
+      <p className="clinical-notice"><strong>Clinical care:</strong> {t.clinicalNotice}</p>
+      <div style={{marginTop:30}}><Link href="/contact" className="button button-green">Contact us<ArrowRight /></Link></div>
+    </section>
+  </main>
 }
 
 function ProgramPage({ program, t }: { program: Program; t: Copy }) {
