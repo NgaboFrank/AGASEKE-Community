@@ -83,7 +83,7 @@ function HomePage({ t, language }: { t: Copy; language: Language }) {
     <section className="home-hero">
       <Image src="/community-gathering.png" alt="Rwandan community members listening and sharing in conversation" fill priority sizes="100vw" className="hero-photo" />
       <div className="hero-wash" />
-      <div className="hero-content page-width"><span className="eyebrow light">{t.kicker}</span><h1>{t.headline}</h1><p>{t.intro}</p><div className="hero-actions"><Link href="/donate" className="button button-gold">{t.support}<ArrowUpRight aria-hidden="true" /></Link><Link href="/programs" className="button button-outline-light">{t.discover}<ArrowRight aria-hidden="true" /></Link></div><span className="image-disclosure"><Tr>Illustrative image</Tr></span></div>
+      <div className="hero-content page-width"><span className="eyebrow light">{t.kicker}</span><h1>{t.headline}</h1><p>{t.intro}</p><div className="hero-actions"><Link href="/donate" className="button button-gold">{t.support}<ArrowUpRight aria-hidden="true" /></Link><Link href="/programs" className="button button-outline-light">{t.discover}<ArrowRight aria-hidden="true" /></Link></div></div>
       
     </section>
 
