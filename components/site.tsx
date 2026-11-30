@@ -28,21 +28,18 @@ function getSavedLanguage(): Language {
 
 export function Site() {
   const pathname = usePathname()
-  const [language, setLanguage] = useState<Language>('en')
+  const language: Language = 'en'
   const [menuOpen, setMenuOpen] = useState(false)
   const [email, setEmail] = useState('')
   const [formMessage, setFormMessage] = useState('')
   const t = keyTranslations[language] as Copy
   const nav = navTranslations[language]
 
-  useEffect(() => { setLanguage(getSavedLanguage()) }, [])
+  // English only for now.
   useEffect(() => { document.documentElement.lang = language }, [language])
   useEffect(() => { setMenuOpen(false); setFormMessage('') }, [pathname])
 
-  function changeLanguage(next: Language) {
-    setLanguage(next)
-    window.localStorage.setItem('agaseke-language', next)
-  }
+
 
   const slug = pathname.split('/').filter(Boolean).at(-1) ?? ''
   const program = pathname.startsWith('/programs/') ? programs.find((item) => item.slug === slug) : undefined
@@ -57,7 +54,7 @@ export function Site() {
         <button className="mobile-menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? 'primary-nav is-open' : 'primary-nav'} aria-label="Main navigation">
           {links.map(([href, key]) => <Link key={href} href={href} className={pathname === href || (href === '/programs' && pathname.startsWith('/programs')) ? 'nav-link active' : 'nav-link'}>{key === 'programs' ? (language === 'fr' ? 'Nos actions' : language === 'rw' ? 'Ibikorwa byacu' : 'Our Work') : nav[key]}</Link>)}
-          <label className="language-picker"><span className="sr-only">Language</span><select value={language} onChange={(event) => changeLanguage(event.target.value as Language)} aria-label="Select language"><option value="en">EN</option><option value="rw">RW</option><option value="fr">FR</option></select></label>
+          
           <Link href="/donate" className="button button-small button-gold">{nav.donate}<ArrowUpRight aria-hidden="true" /></Link>
         </nav>
       </header>
