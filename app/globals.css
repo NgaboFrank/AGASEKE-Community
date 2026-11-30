@@ -445,3 +445,8 @@ h2 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.12; }
   .not-found h1 { font-size: 42px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+/* Organic circular frame for the homepage introduction photo only. */
+.intro-section .intro-image-wrap { width: min(100%, 470px); height: auto; aspect-ratio: 1 / 1; background: var(--forest, #07543f); border-radius: 48% 52% 53% 47% / 44% 48% 52% 56%; margin-inline: auto; isolation: isolate; }
+.intro-section .intro-image-wrap .cover-image { inset: 12% 5% 6% 15% !important; width: 80% !important; height: 82% !important; border: 5px solid #d9ae43; border-radius: 50% 50% 48% 52%; object-fit: cover; object-position: center; }
+.intro-section .intro-image-wrap .image-caption { display: none; }
