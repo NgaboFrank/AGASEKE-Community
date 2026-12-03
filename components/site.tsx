@@ -87,10 +87,7 @@ function HomePage({ t, language }: { t: Copy; language: Language }) {
       
     </section>
 
-    <section className="intro-section section-space page-width">
-      <div className="intro-image-wrap"><Image src="/agaseke-weaving.png" alt="The woven strands of an Agaseke basket, a symbol of unity" fill sizes="(max-width: 800px) 100vw, 45vw" className="cover-image" /><div className="image-caption"><Tr>A stronger whole, woven strand by strand.</Tr></div></div>
-      <div className="intro-copy"><span className="eyebrow">{language === 'fr' ? 'QUI NOUS SOMMES' : language === 'rw' ? 'TUMENYE' : 'WHO WE ARE'}</span><h2>{t.who}</h2><p>{t.whoText}</p><Link href="/about" className="text-link">{t.learn}<ArrowRight aria-hidden="true" /></Link></div>
-    </section>
+    <AboutIntro />
 
     <section className="programs-section section-space">
       <div className="page-width"><div className="section-heading-row"><div><span className="eyebrow"><Tr>OUR WORK</Tr></span><h2>{t.programsTitle}</h2><p className="section-intro">{t.programsIntro}</p></div><Link href="/programs" className="text-link desktop-link">{t.discover}<ArrowRight aria-hidden="true" /></Link></div>
@@ -112,9 +109,8 @@ function ProgramCard({ program, index, readMore }: { program: Program; index: nu
   return <Link href={`/programs/${program.slug}`} className="program-card"><div className="program-card-image"><Image src={program.image} alt={program.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" className="cover-image" /><span className="program-index">0{index + 1}</span></div><div className="program-card-copy"><h3>{program.title}</h3><p>{program.summary}</p><span className="text-link">{readMore}<ArrowRight aria-hidden="true" /></span></div></Link>
 }
 
-function AboutPage({ t, language }: { t: Copy; language: Language }) {
-  const values = language === 'fr' ? ['Compassion et empathie', 'Foi en Jésus-Christ', 'Dignité et respect', 'Unité et solidarité', 'Intégrité et responsabilité', 'Inclusion et non-discrimination', 'Résilience et espoir', 'Autonomisation et indépendance', 'Professionnalisme', 'Gestion responsable'] : language === 'rw' ? ['Impuhwe no kwishyira mu mwanya w’abandi', 'Kwizera Yesu Kristo', 'Agaciro no kubahana', 'Ubumwe n’ubufatanye', 'Ubunyangamugayo n’inshingano', 'Kudaheza no kutavangura', 'Kudacogora n’icyizere', 'Kongera ubushobozi n’ubwigenge', 'Ubunyamwuga', 'Gucunga umutungo neza'] : ['Compassion and empathy', 'Faith in Jesus Christ', 'Human dignity and respect', 'Unity and solidarity', 'Integrity and accountability', 'Inclusion and non-discrimination', 'Resilience and hope', 'Empowerment and independence', 'Professionalism and evidence', 'Stewardship and sustainability']
-  return <main>
+function AboutIntro() {
+  return (
     <section className="ag-about-intro">
       <style>{`
         .ag-about-intro{background:radial-gradient(ellipse at 80% 85%,#194c3e 0%,transparent 55%),linear-gradient(135deg,#081d17,#102b22 55%,#091b16);color:#fff;padding:clamp(64px,9vw,120px) 0 64px;text-align:center}
@@ -139,6 +135,13 @@ function AboutPage({ t, language }: { t: Copy; language: Language }) {
         <p className="ag-about-caption">Illustrative images · not programme or team photographs</p>
       </div>
     </section>
+  )
+}
+
+function AboutPage({ t, language }: { t: Copy; language: Language }) {
+  const values = language === 'fr' ? ['Compassion et empathie', 'Foi en Jésus-Christ', 'Dignité et respect', 'Unité et solidarité', 'Intégrité et responsabilité', 'Inclusion et non-discrimination', 'Résilience et espoir', 'Autonomisation et indépendance', 'Professionnalisme', 'Gestion responsable'] : language === 'rw' ? ['Impuhwe no kwishyira mu mwanya w’abandi', 'Kwizera Yesu Kristo', 'Agaciro no kubahana', 'Ubumwe n’ubufatanye', 'Ubunyangamugayo n’inshingano', 'Kudaheza no kutavangura', 'Kudacogora n’icyizere', 'Kongera ubushobozi n’ubwigenge', 'Ubunyamwuga', 'Gucunga umutungo neza'] : ['Compassion and empathy', 'Faith in Jesus Christ', 'Human dignity and respect', 'Unity and solidarity', 'Integrity and accountability', 'Inclusion and non-discrimination', 'Resilience and hope', 'Empowerment and independence', 'Professionalism and evidence', 'Stewardship and sustainability']
+  return <main>
+    <AboutIntro />
     <section className="proposed-note page-width"><span className="status-tag">PROPOSED ORGANIZATION</span><p>{t.proposalStatus}</p></section>
     <section className="content-section section-space page-width content-columns"><div><span className="eyebrow"><Tr>OUR BEGINNING</Tr></span><h2>Recovery is never woven alone.</h2></div><div><p>AGASEKE Community is a proposed Rwandan nonprofit connecting vulnerable people with mental health care, family support and opportunities to thrive. Our priority is children, adolescents and young adults.</p></div></section>
     <section className="vision-section"><div className="page-width vision-grid"><div><span className="eyebrow light"><Tr>OUR VISION</Tr></span><h2>A Rwanda where every person living with a mental health condition is treated with dignity, receives appropriate and continuous care, and has the opportunity to recover and participate in society.</h2></div><div><span className="eyebrow light"><Tr>OUR MISSION</Tr></span><p>To improve access to comprehensive mental health care and promote protection, recovery, family support, social inclusion and sustainable livelihoods for vulnerable people throughout Rwanda, with particular emphasis on young people.</p></div></div></section>
