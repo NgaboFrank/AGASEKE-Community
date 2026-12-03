@@ -114,7 +114,31 @@ function ProgramCard({ program, index, readMore }: { program: Program; index: nu
 
 function AboutPage({ t, language }: { t: Copy; language: Language }) {
   const values = language === 'fr' ? ['Compassion et empathie', 'Foi en Jésus-Christ', 'Dignité et respect', 'Unité et solidarité', 'Intégrité et responsabilité', 'Inclusion et non-discrimination', 'Résilience et espoir', 'Autonomisation et indépendance', 'Professionnalisme', 'Gestion responsable'] : language === 'rw' ? ['Impuhwe no kwishyira mu mwanya w’abandi', 'Kwizera Yesu Kristo', 'Agaciro no kubahana', 'Ubumwe n’ubufatanye', 'Ubunyangamugayo n’inshingano', 'Kudaheza no kutavangura', 'Kudacogora n’icyizere', 'Kongera ubushobozi n’ubwigenge', 'Ubunyamwuga', 'Gucunga umutungo neza'] : ['Compassion and empathy', 'Faith in Jesus Christ', 'Human dignity and respect', 'Unity and solidarity', 'Integrity and accountability', 'Inclusion and non-discrimination', 'Resilience and hope', 'Empowerment and independence', 'Professionalism and evidence', 'Stewardship and sustainability']
-  return <main><PageHero eyebrow="ABOUT AGASEKE COMMUNITY" title="A shared commitment to care, dignity and belonging." description="A proposed Rwandan organization building a connected, compassionate response to mental health and social inclusion." image="/agaseke-weaving.png" alt="Traditional basket weaving, symbolizing unity and shared responsibility" />
+  return <main>
+    <section className="ag-about-intro">
+      <style>{`
+        .ag-about-intro{background:radial-gradient(ellipse at 80% 85%,#194c3e 0%,transparent 55%),linear-gradient(135deg,#081d17,#102b22 55%,#091b16);color:#fff;padding:clamp(64px,9vw,120px) 0 64px;text-align:center}
+        .ag-about-intro .ag-about-label{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff30;border-radius:999px;padding:7px 14px;font-size:12px;color:#e2eee8}
+        .ag-about-label i{width:7px;height:7px;background:#e9c66d;border-radius:50%}
+        .ag-about-intro h1{font-family:inherit;font-size:clamp(36px,6vw,76px);font-weight:500;letter-spacing:-.045em;line-height:1.1;color:white;margin:28px 0}
+        .ag-about-intro h1 em{font-family:Georgia,serif;font-weight:400;color:#d5dfd6}
+        .ag-about-intro .ag-about-copy{max-width:940px;margin:0 auto;color:#eef4ef;font-size:clamp(19px,2.8vw,32px);line-height:1.5;letter-spacing:-.025em}
+        .ag-about-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:64px}
+        .ag-about-photo{position:relative;aspect-ratio:4/3;border:1px solid #ffffff30;border-radius:24px;overflow:hidden;background:#ffffff12}
+        .ag-about-photo img{object-fit:cover}
+        .ag-about-intro .ag-about-caption{font-size:12px;color:#c3d5ca;margin-top:14px}
+        @supports(animation-timeline:view()){ @media(prefers-reduced-motion:no-preference){.ag-about-copy,.ag-about-photo{animation:ag-about-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}}
+        @keyframes ag-about-reveal{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+        @media(max-width:600px){.ag-about-photos{grid-template-columns:1fr;gap:12px;margin-top:36px}.ag-about-photo{aspect-ratio:16/9}}
+      `}</style>
+      <div className="page-width">
+        <span className="ag-about-label"><i aria-hidden="true"/>Who we are</span>
+        <h1>About <em>Agaseke Community</em></h1>
+        <p className="ag-about-copy">AGASEKE Community is a proposed Rwandan nonprofit connecting vulnerable people with mental health care, family support and opportunities to thrive. Rooted in the spirit of unity and shared responsibility, we aim to build a community where everyone can heal, grow and belong, with particular emphasis on children, adolescents and young adults.</p>
+        <div className="ag-about-photos">{[{src:'/agaseke-weaving.png',alt:'Traditional basket weaving'},{src:'/community-gathering.png',alt:'Community gathering illustration'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>
+        <p className="ag-about-caption">Illustrative images · not programme or team photographs</p>
+      </div>
+    </section>
     <section className="proposed-note page-width"><span className="status-tag">PROPOSED ORGANIZATION</span><p>{t.proposalStatus}</p></section>
     <section className="content-section section-space page-width content-columns"><div><span className="eyebrow"><Tr>OUR BEGINNING</Tr></span><h2>Recovery is never woven alone.</h2></div><div><p>AGASEKE Community is a proposed Rwandan nonprofit connecting vulnerable people with mental health care, family support and opportunities to thrive. Our priority is children, adolescents and young adults.</p></div></section>
     <section className="vision-section"><div className="page-width vision-grid"><div><span className="eyebrow light"><Tr>OUR VISION</Tr></span><h2>A Rwanda where every person living with a mental health condition is treated with dignity, receives appropriate and continuous care, and has the opportunity to recover and participate in society.</h2></div><div><span className="eyebrow light"><Tr>OUR MISSION</Tr></span><p>To improve access to comprehensive mental health care and promote protection, recovery, family support, social inclusion and sustainable livelihoods for vulnerable people throughout Rwanda, with particular emphasis on young people.</p></div></div></section>
