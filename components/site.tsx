@@ -132,7 +132,7 @@ function AboutIntro() {
         <h1>About <em>Agaseke Community</em></h1>
         <p className="ag-about-copy">AGASEKE Community is a proposed Rwandan nonprofit connecting vulnerable people with mental health care, family support and opportunities to thrive. Rooted in the spirit of unity and shared responsibility, we aim to build a community where everyone can heal, grow and belong, with particular emphasis on children, adolescents and young adults.</p>
         <div className="ag-about-photos">{[{src:'/agaseke-weaving.png',alt:'Traditional basket weaving'},{src:'/community-gathering.png',alt:'Community gathering illustration'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>
-        <p className="ag-about-caption">Illustrative images · not programme or team photographs</p>
+        
       </div>
     </section>
   )
