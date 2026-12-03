@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState, useRef as ReactAboutRef } from 'react'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { phases, programs, targets, navTranslations, keyTranslations } from './site-data'
 import type { Program } from './site-data'
@@ -110,6 +110,19 @@ function ProgramCard({ program, index, readMore }: { program: Program; index: nu
 }
 
 function AboutIntro() {
+  const [progress, setProgress] = useState(0)
+  const copyRef = ReactAboutRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    const update = () => {
+      const rect = copyRef.current?.getBoundingClientRect()
+      if (!rect) return
+      setProgress(p => Math.max(p, Math.min(1, Math.max(0, (window.innerHeight * .82 - rect.top) / Math.max(rect.height * .8, 1)))))
+    }
+    update()
+    window.addEventListener('scroll', update, {passive:true})
+    window.addEventListener('resize', update)
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
+  }, [])
   return (
     <section className="ag-about-intro">
       <style>{`
@@ -119,18 +132,20 @@ function AboutIntro() {
         .ag-about-intro h1{font-family:inherit;font-size:clamp(36px,6vw,76px);font-weight:500;letter-spacing:-.045em;line-height:1.1;color:white;margin:28px 0}
         .ag-about-intro h1 em{font-family:Georgia,serif;font-weight:400;color:#d5dfd6}
         .ag-about-intro .ag-about-copy{max-width:940px;margin:0 auto;color:#eef4ef;font-size:clamp(19px,2.8vw,32px);line-height:1.5;letter-spacing:-.025em}
+        .ag-about-word{color:#eef4ef;transition:opacity .24s ease;}
+        @media(prefers-reduced-motion:reduce){.ag-about-word{opacity:1!important;transition:none}}
         .ag-about-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:64px}
         .ag-about-photo{position:relative;aspect-ratio:4/3;border:1px solid #ffffff30;border-radius:24px;overflow:hidden;background:#ffffff12}
         .ag-about-photo img{object-fit:cover}
         .ag-about-intro .ag-about-caption{font-size:12px;color:#c3d5ca;margin-top:14px}
-        @supports(animation-timeline:view()){ @media(prefers-reduced-motion:no-preference){.ag-about-copy,.ag-about-photo{animation:ag-about-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}}
+        @supports(animation-timeline:view()){ @media(prefers-reduced-motion:no-preference){.ag-about-photo{animation:ag-about-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}}
         @keyframes ag-about-reveal{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
         @media(max-width:600px){.ag-about-photos{grid-template-columns:1fr;gap:12px;margin-top:36px}.ag-about-photo{aspect-ratio:16/9}}
       `}</style>
       <div className="page-width">
         <span className="ag-about-label"><i aria-hidden="true"/>Who we are</span>
         <h1>About <em>Agaseke Community</em></h1>
-        <p className="ag-about-copy">AGASEKE Community is a proposed Rwandan nonprofit connecting vulnerable people with mental health care, family support and opportunities to thrive. Rooted in the spirit of unity and shared responsibility, we aim to build a community where everyone can heal, grow and belong, with particular emphasis on children, adolescents and young adults.</p>
+        <p className="ag-about-copy" ref={copyRef} onPointerMove={event=>{const rect=event.currentTarget.getBoundingClientRect();setProgress(p=>Math.max(p,Math.min(1,Math.max(0,(event.clientY-rect.top)/rect.height + .15))))}}>{"AGASEKE Community is a proposed Rwandan nonprofit connecting vulnerable people with mental health care, family support and opportunities to thrive. Rooted in the spirit of unity and shared responsibility, we aim to build a community where everyone can heal, grow and belong, with particular emphasis on children, adolescents and young adults.".split(' ').map((word,index,words)=><span key={index} className="ag-about-word" style={{opacity:Math.max(.28,Math.min(1,(progress*words.length-index)*.72+.28))}}>{word}{index<words.length-1?' ':''}</span>)}</p>
         <div className="ag-about-photos">{[{src:'/agaseke-weaving.png',alt:'Traditional basket weaving'},{src:'/community-gathering.png',alt:'Community gathering illustration'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>
         
       </div>
