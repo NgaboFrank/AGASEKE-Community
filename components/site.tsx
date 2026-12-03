@@ -231,7 +231,7 @@ function GalleryPage() {
   useEffect(()=>{if(active===null)return;const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setActive(null);if(e.key==='ArrowRight')setActive(i=>i===null?null:(i+1)%photos.length);if(e.key==='ArrowLeft')setActive(i=>i===null?null:(i+photos.length-1)%photos.length)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[active,photos.length])
   return <main className="ag-gallery">
     <style>{`
-      .ag-gallery{background:#07543f;color:white;padding:64px 0 88px}
+      .ag-gallery{background:#0b211a;color:white;padding:64px 0 88px}
       .ag-gallery h1,.ag-gallery h2{font-family:inherit;color:white}
       .ag-gallery-heading{max-width:620px;margin-bottom:56px}
       .ag-gallery-heading h1{font-size:clamp(36px,5vw,64px);line-height:1.1;margin:0 0 14px;font-weight:650}
