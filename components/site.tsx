@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { createContext, useContext, useEffect, useState, useRef as ReactAboutRef } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { phases, programs, targets, navTranslations, keyTranslations } from './site-data'
 import type { Program } from './site-data'
@@ -111,17 +111,7 @@ function ProgramCard({ program, index, readMore }: { program: Program; index: nu
 
 function AboutIntro() {
   const [progress, setProgress] = useState(0)
-  const copyRef = ReactAboutRef<HTMLParagraphElement>(null)
-  useEffect(() => {
-    const update = () => {
-      const rect = copyRef.current?.getBoundingClientRect()
-      if (!rect) return
-      setProgress(p => Math.max(p, Math.min(1, Math.max(0, (window.innerHeight * .82 - rect.top) / Math.max(rect.height * .8, 1)))))
-    }
-    update()
-    window.addEventListener('scroll', update, {passive:true})
-    window.addEventListener('resize', update)
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
+  return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
   }, [])
   return (
     <section className="ag-about-intro">
@@ -145,7 +135,7 @@ function AboutIntro() {
       <div className="page-width">
         <span className="ag-about-label"><i aria-hidden="true"/>Who we are</span>
         <h1>About <em>Agaseke Community</em></h1>
-        <p className="ag-about-copy" ref={copyRef} onPointerMove={event=>{const rect=event.currentTarget.getBoundingClientRect();setProgress(p=>Math.max(p,Math.min(1,Math.max(0,(event.clientY-rect.top)/rect.height + .15))))}}>{"AGASEKE Community is a proposed Rwandan nonprofit connecting vulnerable people with mental health care, family support and opportunities to thrive. Rooted in the spirit of unity and shared responsibility, we aim to build a community where everyone can heal, grow and belong, with particular emphasis on children, adolescents and young adults.".split(' ').map((word,index,words)=><span key={index} className="ag-about-word" style={{opacity:Math.max(.28,Math.min(1,(progress*words.length-index)*.72+.28))}}>{word}{index<words.length-1?' ':''}</span>)}</p>
+        <p className="ag-about-copy" onPointerLeave={()=>setProgress(0)}>{"AGASEKE Community is a proposed Rwandan nonprofit connecting vulnerable people with mental health care, family support and opportunities to thrive. Rooted in the spirit of unity and shared responsibility, we aim to build a community where everyone can heal, grow and belong, with particular emphasis on children, adolescents and young adults.".split(' ').map((word,index,words)=><span key={index} className="ag-about-word" onPointerEnter={()=>setProgress(index+1)} style={{opacity:Math.max(.28,Math.min(1,(progress-index)*.72+.28))}}>{word}{index<words.length-1?' ':''}</span>)}</p>
         <div className="ag-about-photos">{[{src:'/agaseke-weaving.png',alt:'Traditional basket weaving'},{src:'/community-gathering.png',alt:'Community gathering illustration'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>
         
       </div>
