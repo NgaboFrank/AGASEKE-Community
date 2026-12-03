@@ -111,8 +111,6 @@ function ProgramCard({ program, index, readMore }: { program: Program; index: nu
 
 function AboutIntro() {
   const [progress, setProgress] = useState(0)
-  return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
-  }, [])
   return (
     <section className="ag-about-intro">
       <style>{`
@@ -123,7 +121,7 @@ function AboutIntro() {
         .ag-about-intro h1 em{font-family:Georgia,serif;font-weight:400;color:#d5dfd6}
         .ag-about-intro .ag-about-copy{max-width:940px;margin:0 auto;color:#eef4ef;font-size:clamp(19px,2.8vw,32px);line-height:1.5;letter-spacing:-.025em}
         .ag-about-word{color:#eef4ef;transition:opacity .24s ease;}
-        @media(prefers-reduced-motion:reduce){.ag-about-word{opacity:1!important;transition:none}}
+        @media(prefers-reduced-motion:reduce),(hover:none){.ag-about-word{opacity:1!important;transition:none}}
         .ag-about-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:64px}
         .ag-about-photo{position:relative;aspect-ratio:4/3;border:1px solid #ffffff30;border-radius:24px;overflow:hidden;background:#ffffff12}
         .ag-about-photo img{object-fit:cover}
