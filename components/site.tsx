@@ -156,27 +156,46 @@ function AboutPage({ t, language }: { t: Copy; language: Language }) {
 }
 
 function ProgramsPage({ t }: { t: Copy }) {
-  return <main style={{background:'#fff'}}>
-    <section className="page-width" style={{paddingTop:56,paddingBottom:32}}>
-      <h1 style={{fontFamily:'inherit',fontSize:'clamp(32px,4vw,48px)',fontWeight:700,lineHeight:1.15,marginBottom:16}}>Our Programmes</h1>
-      <p style={{maxWidth:760,fontSize:16,lineHeight:1.7,color:'#526158'}}>Our seven planned programmes aim to improve access to mental health care, protect vulnerable people, strengthen families and create opportunities for inclusion and sustainable livelihoods across Rwanda.</p>
-    </section>
-    <section className="page-width" style={{paddingBottom:56}}>
-      {programs.map((item,index)=><article key={item.slug} id={item.slug} style={{borderTop:'1px solid #e3e8e4',padding:'30px 0',display:'grid',gap:16}}>
-        <div style={{display:'flex',alignItems:'baseline',gap:14}}>
-          <span style={{fontSize:14,fontWeight:600,color:'#07543F',flexShrink:0}}>{String(index+1).padStart(2,'0')}</span>
-          <h2 style={{fontFamily:'inherit',fontSize:'clamp(21px,2.4vw,28px)',fontWeight:650,lineHeight:1.3,margin:0}}>{item.title}</h2>
-        </div>
-        <p style={{maxWidth:900,fontSize:15,lineHeight:1.75,margin:0}}>{item.overview}</p>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,280px),1fr))',gap:24,background:'#f7f8f6',padding:24,borderRadius:6}}>
-          <div><h3 style={{fontFamily:'inherit',fontSize:16,fontWeight:700,marginBottom:10}}>Objectives</h3><ul style={{listStyle:'disc',paddingLeft:20,display:'grid',gap:7,fontSize:14,lineHeight:1.6}}>{item.objectives.map(value=><li key={value}>{value}</li>)}</ul></div>
-          <div><h3 style={{fontFamily:'inherit',fontSize:16,fontWeight:700,marginBottom:10}}>Key activities</h3><ul style={{listStyle:'disc',paddingLeft:20,display:'grid',gap:7,fontSize:14,lineHeight:1.6}}>{item.activities.map(value=><li key={value}>{value}</li>)}</ul></div>
-        </div>
-        <div style={{fontSize:14,lineHeight:1.7,maxWidth:900}}><strong>Who we aim to support:</strong> {item.beneficiaries}<p style={{marginTop:8}}><strong>Expected outcome:</strong> {item.outcome}</p></div>
-      </article>)}
-      <p className="clinical-notice"><strong>Clinical care:</strong> {t.clinicalNotice}</p>
-      <div style={{marginTop:30}}><Link href="/contact" className="button button-green">Contact us<ArrowRight /></Link></div>
-    </section>
+  return <main className="ag-program-timeline">
+    <style>{`
+      .ag-program-timeline{background:#0b211a;color:#eef4ef;padding:80px 0}
+      .ag-program-timeline .ag-program-head{text-align:center;max-width:940px;margin:0 auto 90px}
+      .ag-program-head .ag-program-label{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff26;border-radius:999px;padding:7px 15px;font-size:12px;color:#d5e3da}
+      .ag-program-label:before{content:'';width:7px;height:7px;background:#e9c66d;border-radius:50%}
+      .ag-program-timeline .ag-program-head h1{font-family:inherit;font-size:clamp(38px,6vw,80px);line-height:1.08;letter-spacing:-.045em;color:#f4f7f4;font-weight:650;margin:30px 0}
+      .ag-program-head h1 em{font-family:Georgia,serif;color:#e9c66d;font-weight:400}
+      .ag-program-head p{max-width:660px;margin:auto;color:#b7c9bf;font-size:17px;line-height:1.65}
+      .ag-program-track{position:relative;max-width:1080px;margin:auto;display:grid;gap:54px}
+      .ag-program-track:before,.ag-program-track:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:#ffffff20;transform:translateX(-50%)}
+      .ag-program-track:after{background:#e9c66d;transform:translateX(-50%) scaleY(1);transform-origin:top}
+      .ag-program-step{position:relative;width:calc(50% - 30px);border:1px solid #ffffff19;border-radius:24px;background:#142e25;padding:30px;z-index:1}
+      .ag-program-step:nth-child(even){justify-self:end}
+      .ag-program-step:after{content:'';position:absolute;right:-38px;top:32px;width:16px;height:16px;border-radius:50%;background:#e9c66d;box-shadow:0 0 18px #e9c66d55}
+      .ag-program-step:nth-child(even):after{right:auto;left:-38px}
+      .ag-program-number{display:inline-grid;place-items:center;background:#e9c66d16;color:#e9c66d;border-radius:10px;width:42px;height:42px;font-size:15px;font-weight:600;margin-bottom:18px}
+      .ag-program-timeline .ag-program-step h2{font-family:inherit;font-size:24px;line-height:1.25;color:#fff;margin:0 0 14px}
+      .ag-program-step p,.ag-program-step li{color:#c0d0c7;font-size:15px;line-height:1.65}
+      .ag-program-step details{margin-top:18px}
+      .ag-program-step summary{cursor:pointer;color:#e9c66d;font-size:14px;font-weight:600}
+      .ag-program-step h3{font-family:inherit;color:#fff;font-size:15px;margin:18px 0 8px}
+      .ag-program-step ul{list-style:disc;padding-left:20px}
+      .ag-program-step li{margin-bottom:5px}
+      .ag-program-timeline .ag-program-end{max-width:1000px;margin:80px auto 0;text-align:center;border-radius:24px;background:#142e25;padding:48px 24px}
+      .ag-program-end h2{font-family:inherit;color:white;font-size:clamp(28px,4vw,48px);margin-bottom:14px}
+      .ag-program-end p{color:#c0d0c7;max-width:650px;margin:0 auto 24px}
+      @supports(animation-timeline:view()){ @media(prefers-reduced-motion:no-preference){.ag-program-track:after{animation:ag-track-fill linear both;animation-timeline:view();animation-range:entry 0% exit 100%}.ag-program-step{animation:ag-step-in linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}}
+      @keyframes ag-track-fill{from{transform:translateX(-50%) scaleY(0)}to{transform:translateX(-50%) scaleY(1)}}
+      @keyframes ag-step-in{from{opacity:.35;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+      @media(max-width:700px){.ag-program-timeline{padding:48px 0}.ag-program-timeline .ag-program-head{margin-bottom:48px}.ag-program-track{gap:24px;padding-left:28px}.ag-program-track:before,.ag-program-track:after{left:8px}.ag-program-step{width:100%;padding:22px}.ag-program-step:after,.ag-program-step:nth-child(even):after{left:-28px;right:auto;width:14px;height:14px}.ag-program-timeline .ag-program-end{margin-top:48px}}
+    `}</style>
+    <div className="page-width">
+      <header className="ag-program-head"><span className="ag-program-label">Our Programmes</span><h1>Building a future where everyone can <em>heal, grow and belong.</em></h1><p>Seven planned programmes connecting mental health care, protection, family support and sustainable opportunities across Rwanda.</p></header>
+      <div className="ag-program-track">{programs.map((item,index)=><article className="ag-program-step" key={item.slug} id={item.slug}>
+        <span className="ag-program-number">{String(index+1).padStart(2,'0')}</span><h2>{item.title}</h2><p>{item.overview}</p>
+        <details><summary>Explore this programme</summary><h3>Objectives</h3><ul>{item.objectives.map(value=><li key={value}>{value}</li>)}</ul><h3>Key activities</h3><ul>{item.activities.map(value=><li key={value}>{value}</li>)}</ul><h3>Who we aim to support</h3><p>{item.beneficiaries}</p><h3>Expected outcome</h3><p>{item.outcome}</p></details>
+      </article>)}</div>
+      <section className="ag-program-end"><h2>Together, we can make a difference.</h2><p>Help us build a community rooted in care, dignity and opportunity.</p><Link href="/contact" className="button button-gold">Contact us<ArrowRight /></Link><p style={{fontSize:13,marginTop:24,marginBottom:0}}>{t.clinicalNotice}</p></section>
+    </div>
   </main>
 }
 
