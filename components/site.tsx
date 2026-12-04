@@ -158,7 +158,45 @@ function AboutPage({ t, language }: { t: Copy; language: Language }) {
     <section className="content-section section-space page-width content-columns"><div><span className="eyebrow"><Tr>FAITH & SERVICE</Tr></span><h2><EditorialTitle text="Compassion, without conditions."/></h2></div><div><p>Christian faith and the teachings of Jesus Christ inspire service, compassion and respect for human dignity. Matthew 25:40, Galatians 6:2 and 1 Corinthians 12:12–26 offer guiding principles for solidarity and care.</p><p>Faith motivates service; it is never a condition for assistance. Services will be accessible without discrimination based on religion, ethnicity, disability, gender or socioeconomic status, and without religious coercion.</p></div></section>
     <section className="governance-band" id="registration"><div className="page-width governance-grid"><div><span className="eyebrow light">{t.registration}</span><h2><EditorialTitle text="Building trust from the beginning."/></h2></div><div><p>{t.proposalStatus}</p><p>Governance, leadership and team profiles will be added only after information is verified and approved for publication. The organization’s proposed governance includes transparent financial controls, safeguarding, data protection, responsible procurement and regular monitoring.</p><span className="status-tag status-light">NO VERIFIED LEADERSHIP PROFILES PUBLISHED</span></div></div></section>
     
+  <LeadershipChart />
   </main>
+}
+
+function LeadershipChart() {
+  const directors = [
+    ['Alice Niyonsenga','Director of Finance and Administration'],
+    ['Dr. Benoit Ndagijimana','Director of Mental Health Programmes'],
+    ['Dr. Gilbert Musabyimana','Director of Monitoring, Evaluation and Learning'],
+    ['Dr. Blaise Habineza Remera','Director of Community Outreach and Engagement'],
+    ['Pacifique Nshimiyumukiza','Director of Fundraising and Partnerships'],
+    ['Frank NGABO','Director of Information Technology'],
+  ]
+  return <section className="leadership-section" aria-labelledby="leadership-title">
+    <style>{`
+      .leadership-section{background:#f8f5ed;padding:clamp(48px,7vw,96px) 0;color:#202820}
+      .leadership-heading{text-align:center;margin:0 auto 36px;max-width:680px}
+      .leadership-heading h2{font-size:clamp(30px,4vw,48px);line-height:1.15;margin:0 0 12px}
+      .leadership-heading p{font-size:15px;color:#526158}
+      .leadership-founder{max-width:420px;margin:auto;background:#07543f;color:white;text-align:center;padding:32px 24px;border-radius:18px}
+      .leadership-founder h3{color:white;font-family:inherit;font-size:23px;margin:12px 0 8px}
+      .leadership-founder p{color:#f2d58a;font-size:14px;margin:0}
+      .leadership-monogram{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#e8d4a0;color:#07543f;font-size:19px;font-weight:700;margin:auto}
+      .leadership-connector{height:36px;width:1px;background:#a8b9ad;margin:auto}
+      .leadership-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid #a8b9ad;padding-top:24px}
+      .leadership-person{background:white;border:1px solid #e2e7df;border-radius:14px;padding:24px 18px;text-align:center;transition:transform .2s,border-color .2s}
+      .leadership-person:hover{transform:translateY(-3px);border-color:#bca15a}
+      .leadership-person h3{font-family:inherit;font-size:18px;line-height:1.35;margin:14px 0 8px;color:#07543f}
+      .leadership-person p{font-size:14px;line-height:1.55;color:#526158;margin:0}
+      .leadership-note{text-align:center;color:#526158;font-size:13px;margin-top:24px}
+      @media(max-width:760px){.leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:480px){.leadership-grid{grid-template-columns:1fr}}
+    `}</style>
+    <div className="page-width"><div className="leadership-heading"><h2 id="leadership-title">Leadership &amp; Management</h2><p>Proposed executive management structure</p></div>
+    <div className="leadership-founder"><span className="leadership-monogram" aria-hidden="true">BH</span><h3>Dr. Bernard Habineza Iradukunda</h3><p>Director General and Founder</p></div>
+    <div className="leadership-connector" aria-hidden="true"/>
+    <div className="leadership-grid">{directors.map(([name,role])=><article className="leadership-person" key={name}><span className="leadership-monogram" aria-hidden="true">{name.replace(/^Dr\. /,'').split(' ').slice(0,2).map(s=>s[0]).join('')}</span><h3>{name}</h3><p>{role}</p></article>)}</div>
+    <p className="leadership-note">All departmental directors report to the Director General.</p></div>
+  </section>
 }
 
 function ProgramsPage({ t }: { t: Copy }) {
