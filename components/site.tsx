@@ -97,8 +97,9 @@ function HomePage({ t, language }: { t: Copy; language: Language }) {
     <AboutIntro />
 
     <section className="programs-section section-space">
+      <style>{`@media(min-width:941px){.simple-home .program-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.simple-home .program-grid>.program-card{grid-column:span 2}.simple-home .program-grid>.program-card:nth-child(4){grid-column:2/span 2}.simple-home .program-grid>.program-card:nth-child(5){grid-column:4/span 2}}`}</style>
       <div className="page-width"><div className="section-heading-row"><div><h2><EditorialTitle text={t.programsTitle}/></h2><p className="section-intro">{t.programsIntro}</p></div><Link href="/programs" className="text-link desktop-link">{t.discover}<ArrowRight aria-hidden="true" /></Link></div>
-        <div className="program-grid">{programs.slice(0, 3).map((item, index) => <ProgramCard key={item.slug} program={item} index={index} readMore={t.readMore} />)}</div>
+        <div className="program-grid">{programs.map((item, index) => <ProgramCard key={item.slug} program={item} index={index} readMore={t.readMore} />)}</div>
       </div>
     </section>
 
