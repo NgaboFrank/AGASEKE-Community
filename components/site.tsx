@@ -339,6 +339,10 @@ const contactEmail = 'agasekecommunity@gmail.com'
 const instagramURL = 'https://www.instagram.com/agasekecommunity/'
 
 function ContactPage({ email, setEmail, formMessage, setFormMessage }: { t: Copy; email: string; setEmail: (value: string) => void; formMessage: string; setFormMessage: (value: string) => void }) {
+  const formId = process.env.NEXT_PUBLIC_CONTACT_FORM_ID?.trim() || ''
+  const directSending = /^[a-zA-Z0-9_-]+$/.test(formId)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState(false)
   return <main>
     <PageHero eyebrow="CONTACT" title="Contact AGASEKE Community" description="Connect with us about community support, partnerships or volunteering." image="/community-gathering.png" alt="Community members gathering together" />
     <section className="section-space page-width contact-grid">
@@ -359,20 +363,55 @@ function ContactPage({ email, setEmail, formMessage, setFormMessage }: { t: Copy
         <span className="eyebrow">ORGANIZATIONAL STATUS</span>
         <p>{keyTranslations.en.proposalStatus}</p>
       </div>
-      <form className="contact-form" onSubmit={(event) => {
+      <form className="contact-form" onSubmit={async (event) => {
         event.preventDefault()
-        const data = new FormData(event.currentTarget)
+        if (sending) return
+        const form = event.currentTarget
+        const data = new FormData(form)
         const name = String(data.get('name') || '').trim()
         const sender = String(data.get('email') || '').trim()
         const topic = String(data.get('topic') || 'General enquiry')
         const message = String(data.get('message') || '').trim()
+        if (!name || !sender || !message) {
+          setSendError(true)
+          setFormMessage('Please complete all required fields.')
+          return
+        }
         const subject = 'AGASEKE Community enquiry: ' + topic
         const body = ['Name: ' + name, 'Email: ' + sender, 'Topic: ' + topic, '', message].join('\n')
-        const draft = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
-        setFormMessage('Your email draft is ready. Review it and press Send in your email app.')
-        window.location.href = draft
+        setSendError(false)
+        if (!directSending) {
+          const gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(contactEmail) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+          window.open(gmail, '_blank', 'noopener,noreferrer')
+          setFormMessage('Review and send your draft in Gmail. Your message has not been sent yet.')
+          return
+        }
+        if (data.get('_gotcha')) return
+        setSending(true)
+        setFormMessage('')
+        try {
+          const response = await fetch('https://formspree.io/f/' + encodeURIComponent(formId), {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: data,
+            signal: AbortSignal.timeout(15000),
+          })
+          const result = await response.json().catch(() => null)
+          if (!response.ok || result?.ok === false || result?.errors?.length) {
+            throw new Error('Unable to send')
+          }
+          setFormMessage('Thank you. Your message has been submitted successfully.')
+          form.reset()
+          setEmail('')
+        } catch {
+          setSendError(true)
+          setFormMessage('Your message could not be sent. Please try again or email us directly.')
+        } finally {
+          setSending(false)
+        }
       }}>
         <span className="eyebrow">SEND A MESSAGE</span>
+        <div aria-hidden="true" style={{position:'absolute',left:'-10000px',width:1,height:1,overflow:'hidden'}}><label htmlFor="contact-website">Leave this field empty</label><input id="contact-website" name="_gotcha" tabIndex={-1} autoComplete="off"/></div>
         <label htmlFor="contact-name">Your name</label>
         <input id="contact-name" name="name" autoComplete="name" required maxLength={100}/>
         <label htmlFor="contact-email">Email address</label>
@@ -381,9 +420,9 @@ function ContactPage({ email, setEmail, formMessage, setFormMessage }: { t: Copy
         <select id="contact-topic" name="topic"><option>Partnership</option><option>Volunteering</option><option>General enquiry</option><option>Community support</option><option>Donation enquiry</option></select>
         <label htmlFor="contact-message">Message</label>
         <textarea id="contact-message" name="message" rows={5} required maxLength={1500}/>
-        <p style={{fontSize:13,color:'#526158',margin:'4px 0'}}>Opens an email draft addressed to <strong>{contactEmail}</strong>. Please avoid including confidential medical information.</p>
-        <button className="button button-green" type="submit">Open email draft<ArrowRight aria-hidden="true"/></button>
-        {formMessage && <p className="form-feedback" role="status">{formMessage} If it did not open, <a href={'mailto:'+contactEmail} style={{textDecoration:'underline'}}>email us directly</a>.</p>}
+        <p style={{fontSize:13,color:'#526158',margin:'4px 0'}}>{directSending ? 'Messages are processed by our contact form provider and forwarded to our email.' : 'Opens Gmail with your message ready to send.'} Please avoid including confidential medical information.</p>
+        <button className="button button-green" type="submit" disabled={sending}>{sending ? 'Sending…' : directSending ? 'Send message' : 'Send via Gmail'}<ArrowRight aria-hidden="true"/></button>
+        {formMessage && <p className="form-feedback" role={sendError ? 'alert' : 'status'}>{formMessage} {(sendError || !directSending) && <a href={'mailto:'+contactEmail} style={{textDecoration:'underline'}}>Email us directly</a>}</p>}
       </form>
     </section>
   </main>
