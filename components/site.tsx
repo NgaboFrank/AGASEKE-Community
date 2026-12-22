@@ -147,6 +147,7 @@ function HomeImpact() {
       .ag-home-impact .ag-impact-intro{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2.4fr) minmax(120px,1fr);align-items:center;gap:24px;max-width:1100px;margin:0 auto 34px}
       .ag-home-impact .ag-impact-heading{text-align:center}
       .ag-home-impact .ag-impact-heading h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,5vw,66px);line-height:1.08;margin:0 0 14px;color:#07543f}
+      .site main .ag-home-impact .ag-impact-heading h2 .ag-editorial-accent{color:#8a651b}
       .ag-home-impact .ag-impact-heading p{font-size:15px;color:#526158;margin:0 auto;max-width:410px;line-height:1.6}
       .ag-home-impact .ag-impact-photo{position:relative;aspect-ratio:1;width:min(100%,164px);margin:auto;border-radius:48% 52% 43% 57% / 51% 46% 54% 49%;overflow:hidden;background:#caa34e;transform:rotate(-6deg)}
       .ag-home-impact .ag-impact-photo:last-child{width:min(100%,135px);border-radius:57% 43% 54% 46% / 43% 57% 43% 57%;background:#789c82;transform:rotate(8deg)}
