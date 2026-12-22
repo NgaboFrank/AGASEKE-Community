@@ -4,7 +4,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'AGASEKE Community | Together We Heal, Grow and Belong',
-  description: 'A proposed Rwandan nonprofit initiative focused on mental health recovery, protection, inclusion and sustainable livelihoods.',
+  description: 'A Rwandan nonprofit initiative promoting mental health, dignity, social inclusion, family support and sustainable livelihoods.',
   generator: 'AGASEKE Community',
   icons: {
     icon: [

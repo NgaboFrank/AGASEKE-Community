@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { createContext, useContext, useEffect, useState } from 'react'
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
-import { phases, programs, targets, navTranslations, keyTranslations } from './site-data'
+import { phases, programs, organization, navTranslations, keyTranslations } from './site-data'
 import type { Program } from './site-data'
 
 type Language = 'en' | 'rw' | 'fr'
@@ -42,7 +42,8 @@ export function Site() {
 
 
   const slug = pathname.split('/').filter(Boolean).at(-1) ?? ''
-  const program = pathname.startsWith('/programs/') ? programs.find((item) => item.slug === slug) : undefined
+  const programSlug = slug === 'financial-protection' ? 'mental-health-care' : slug === 'youth-protection' ? 'rehabilitation-livelihoods' : slug
+  const program = pathname.startsWith('/programs/') ? programs.find((item) => item.slug === programSlug) : undefined
 
   return (
     <LanguageContext.Provider value={language}><div className="site" lang={language}><style>{` .site main h1,.site main h2{letter-spacing:-.045em} .site main h1 .ag-editorial-accent,.site main h2 .ag-editorial-accent,.site main .ag-about-intro h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:#e9c66d} .site main .page-hero h1 .ag-editorial-accent,.site main .intro-copy h2 .ag-editorial-accent,.site main .content-section h2 .ag-editorial-accent,.site main .section-heading-row h2 .ag-editorial-accent,.site main .contact-grid h2 .ag-editorial-accent,.site main .not-found h1 .ag-editorial-accent{color:#07543f} .site main h1{font-weight:650} `}</style>
@@ -96,12 +97,20 @@ function HomePage({ t, language }: { t: Copy; language: Language }) {
     <AboutIntro />
 
     <section className="programs-section section-space">
-      <div className="page-width"><div className="section-heading-row"><div><span className="eyebrow"><Tr>OUR WORK</Tr></span><h2><EditorialTitle text={t.programsTitle}/></h2><p className="section-intro">{t.programsIntro}</p></div><Link href="/programs" className="text-link desktop-link">{t.discover}<ArrowRight aria-hidden="true" /></Link></div>
+      <div className="page-width"><div className="section-heading-row"><div><h2><EditorialTitle text={t.programsTitle}/></h2><p className="section-intro">{t.programsIntro}</p></div><Link href="/programs" className="text-link desktop-link">{t.discover}<ArrowRight aria-hidden="true" /></Link></div>
         <div className="program-grid">{programs.slice(0, 3).map((item, index) => <ProgramCard key={item.slug} program={item} index={index} readMore={t.readMore} />)}</div>
       </div>
     </section>
 
 
+    <section className="section-space page-width" style={{display:'grid',gap:20}}>
+      <div style={{maxWidth:720}}>
+        <span className="eyebrow">{organization.meeting.date} · {organization.meeting.location}</span>
+        <h2><EditorialTitle text={organization.meeting.title}/></h2>
+        <p className="section-intro">{organization.meeting.summary}</p>
+        <Link href="/impact" className="text-link">Read the community update<ArrowRight aria-hidden="true" /></Link>
+      </div>
+    </section>
     <FinalCta t={t} />
   </main>
 }
@@ -139,7 +148,7 @@ function AboutIntro() {
       <div className="page-width">
         <span className="ag-about-label"><i aria-hidden="true"/>Who we are</span>
         <h1>About <em>Agaseke Community</em></h1>
-        <p className="ag-about-copy" onPointerLeave={()=>setProgress(0)}>{"AGASEKE Community is a proposed Rwandan nonprofit connecting vulnerable people with mental health care, family support and opportunities to thrive. Rooted in the spirit of unity and shared responsibility, we aim to build a community where everyone can heal, grow and belong, with particular emphasis on children, adolescents and young adults.".split(' ').map((word,index,words)=><span key={index} className="ag-about-word" onPointerEnter={()=>setProgress(index+1)} style={{opacity:Math.max(.28,Math.min(1,(progress-index)*.72+.28))}}>{word}{index<words.length-1?' ':''}</span>)}</p>
+        <p className="ag-about-copy" onPointerLeave={()=>setProgress(0)}>{organization.about.split(' ').map((word,index,words)=><span key={index} className="ag-about-word" onPointerEnter={()=>setProgress(index+1)} style={{opacity:Math.max(.75,Math.min(1,(progress-index)*.25+.75))}}>{word}{index<words.length-1?' ':''}</span>)}</p>
         <div className="ag-about-photos">{[{src:'/agaseke-weaving.png',alt:'Traditional basket weaving'},{src:'/community-gathering.png',alt:'Community gathering illustration'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>
         
       </div>
@@ -152,7 +161,7 @@ function AboutPage({ t, language }: { t: Copy; language: Language }) {
     <AboutIntro />
 
 
-    <section className="vision-section"><div className="page-width vision-grid"><div><span className="eyebrow light"><Tr>OUR VISION</Tr></span><h2>A Rwanda where everyone living with mental health conditions can access care, live with dignity and participate in society.</h2></div><div><span className="eyebrow light"><Tr>OUR MISSION</Tr></span><p>Improve access to mental health care, protection, family support and sustainable livelihoods, especially for vulnerable young people.</p></div></div></section>
+    <section className="vision-section"><div className="page-width vision-grid"><div><span className="eyebrow light"><Tr>OUR VISION</Tr></span><h2>{organization.vision}</h2></div><div><span className="eyebrow light"><Tr>OUR MISSION</Tr></span><p>{organization.mission}</p></div></div></section>
 
 
     <div id="registration" className="page-width" style={{padding:"20px 0",fontSize:13}}><p>{t.proposalStatus}</p></div>
@@ -232,12 +241,12 @@ function ProgramsPage({ t }: { t: Copy }) {
       @media(max-width:700px){.ag-program-timeline{padding:48px 0}.ag-program-timeline .ag-program-head{margin-bottom:48px}.ag-program-track{gap:24px;padding-left:28px}.ag-program-track:before,.ag-program-track:after{left:8px}.ag-program-step{width:100%;padding:22px}.ag-program-step:after,.ag-program-step:nth-child(even):after{left:-28px;right:auto;width:14px;height:14px}.ag-program-timeline .ag-program-end{margin-top:48px}}
     `}</style>
     <div className="page-width">
-      <header className="ag-program-head"><span className="ag-program-label">Our Programmes</span><h1>Building a future where everyone can <em>heal, grow and belong.</em></h1><p>Seven planned programmes connecting mental health care, protection, family support and sustainable opportunities across Rwanda.</p></header>
+      <header className="ag-program-head"><h1>Our <em>Programmes</em></h1><p>Five complementary priorities guided by the needs of individuals and families affected by mental health challenges in Rwanda.</p></header>
       <div className="ag-program-track">{programs.map((item,index)=><article className="ag-program-step" key={item.slug} id={item.slug}>
         <span className="ag-program-number">{String(index+1).padStart(2,'0')}</span><h2>{item.title}</h2><p>{item.overview}</p>
         <details><summary>Explore this programme</summary><h3>Objectives</h3><ul>{item.objectives.map(value=><li key={value}>{value}</li>)}</ul><h3>Key activities</h3><ul>{item.activities.map(value=><li key={value}>{value}</li>)}</ul><h3>Who we aim to support</h3><p>{item.beneficiaries}</p><h3>Expected outcome</h3><p>{item.outcome}</p></details>
       </article>)}</div>
-      <section className="ag-program-end"><h2><EditorialTitle text="Together, we can make a difference."/></h2><p>Help us build a community rooted in care, dignity and opportunity.</p><Link href="/contact" className="button button-gold">Contact us<ArrowRight /></Link><p style={{fontSize:13,marginTop:24,marginBottom:0}}>{t.clinicalNotice}</p></section>
+      <section className="ag-program-end"><h2><EditorialTitle text="Together, we can make a difference."/></h2><p>Help expand access to mental healthcare, family support, education and sustainable livelihoods.</p><Link href="/contact" className="button button-gold">Contact us<ArrowRight /></Link><p style={{fontSize:13,marginTop:24,marginBottom:0}}>{t.clinicalNotice}</p></section>
     </div>
   </main>
 }
@@ -247,10 +256,23 @@ function ProgramPage({ program, t }: { program: Program; t: Copy }) {
 }
 
 function ImpactPage({ t }: { t: Copy }) {
-  return <main><PageHero eyebrow="OUR IMPACT & TRANSPARENCY" title="Measure what matters. Report what is real." description="Proposed ambitions are not achieved results. We will publish verified information as programmes are approved and delivery begins." image="/community-support.png" alt="Community support and connection" /><section className="section-space page-width"><div className="target-heading light-heading"><div><span className="eyebrow">2027–2031 · PROPOSED</span><h2><EditorialTitle text={t.proposed}/></h2></div><p>{t.targetsNote}</p></div><div className="impact-targets">{targets.map((target) => <div className="impact-target" key={target.value}><strong>{target.value}</strong><span>{target.label}</span><i>Proposed target · not yet achieved</i></div>)}<div className="impact-target"><strong>30</strong><span>districts with programme or referral partnerships</span><i>Progressive ambition · not current coverage</i></div></div></section>
-    <section className="coverage-section section-space"><div className="page-width coverage-grid"><div><span className="eyebrow">DISTRICT COVERAGE</span><h2>Planned reach is not active coverage.</h2><p>District coverage will be updated only when programme activity or referral partnerships are verified. No district-level coverage is claimed in this preview.</p><div className="coverage-legend"><span><i className="legend-dot planned" />Planned ambition</span><span><i className="legend-dot partner" />Confirmed referral partnership</span><span><i className="legend-dot active" />Active operational district</span></div></div><div className="rwanda-panel"><div className="rwanda-map"><span>RWANDA</span><div className="district-tiles" aria-label="District coverage map, no districts currently marked active"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div><p>No confirmed operational districts published</p></div><span className="map-caption">Coverage will be reported with a clear status and verified date.</span></div></div></section>
-    <section className="section-space page-width"><div className="section-heading-row"><div><span className="eyebrow">ACCOUNTABILITY</span><h2>Evidence before claims.</h2><p className="section-intro">Monitoring will include baseline data, routine performance review, beneficiary feedback, evaluation and transparent reporting.</p></div></div><div className="accountability-grid"><div><span>01</span><h3>Reach & access</h3><p>Documented beneficiary support, age groups and referral linkages.</p></div><div><span>02</span><h3>Caregiver support</h3><p>Participation in structured education and peer-support activities.</p></div><div><span>03</span><h3>Recovery pathways</h3><p>Rehabilitation, education and livelihood participation and outcomes.</p></div><div><span>04</span><h3>Responsible reporting</h3><p>Safeguarding, privacy, financial controls and learning reviews.</p></div></div></section>
-    <section className="reports-band"><div className="page-width section-heading-row"><div><span className="eyebrow light">REPORTS & DISCLOSURES</span><h2>Reports will be published after approval.</h2><p>There are no approved annual or financial reports available yet.</p></div><span className="status-tag status-light">NO REPORTS PUBLISHED</span></div></section>
+  const meeting = organization.meeting
+  return <main>
+    <section className="section-space page-width" style={{maxWidth:980}}>
+      <span className="eyebrow">{meeting.date} · {meeting.location}</span>
+      <h1><EditorialTitle text={meeting.title}/></h1>
+      <p className="section-intro">{meeting.summary}</p>
+      <p>We introduced our mission, listened to families and identified priorities for future programmes alongside local leadership.</p>
+    </section>
+    <section className="section-space page-width">
+      <div className="section-heading-row"><h2><EditorialTitle text="What families told us"/></h2></div>
+      <div className="accountability-grid">{meeting.priorities.map(item=><article key={item.title} style={{padding:'24px 0'}}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
+    </section>
+    <section className="section-space page-width content-columns">
+      <div><h2><EditorialTitle text="Our next steps"/></h2></div>
+      <div><p>{meeting.nextSteps}</p><p>These are proposed interventions, not services already delivered.</p><Link href="/programs" className="text-link">Explore our programmes<ArrowRight /></Link></div>
+    </section>
+    <FinalCta t={t}/>
   </main>
 }
 
@@ -261,7 +283,11 @@ function StrategyPage({ t }: { t: Copy }) {
 function PhaseList() { return <div className="phase-list">{phases.map((phase, index) => <article className="phase-item" key={phase.year}><div className="phase-year">{phase.year}<span>{String(index + 1).padStart(2, '0')}</span></div><div><h3>{phase.title}</h3><p>{phase.text}</p></div><ArrowDownRight aria-hidden="true" /></article>)}</div> }
 
 function ResourcesPage({ t }: { t: Copy }) {
-  return <main><PageHero eyebrow="RESOURCES & LEARNING" title="Knowledge that supports better care." description="A careful, evidence-informed approach to mental health, protection and community inclusion." image="/agaseke-weaving.png" alt="Detail of woven natural fibers" /><section className="section-space page-width"><div className="empty-resource"><span className="eyebrow">PUBLIC RESOURCES</span><h2><EditorialTitle text={t.availableSoon}/></h2><p>Approved reports, learning materials and public documents will be added here when available. No unverified beneficiary stories or testimonials are published.</p><Link href="/strategic-plan" className="text-link">View proposed roadmap<ArrowRight /></Link></div><div className="resource-topics"><div><span>01</span><h3>Mental health care access</h3><p>Qualified referrals and continuity of care.</p></div><div><span>02</span><h3>Family and safeguarding</h3><p>Support that protects dignity and safety.</p></div><div><span>03</span><h3>Inclusion and livelihoods</h3><p>Belonging, learning and opportunity.</p></div></div></section></main>
+  return <main><section className="section-space page-width">
+    <h1><EditorialTitle text="Community updates & resources"/></h1>
+    <div className="empty-resource"><span className="eyebrow">{organization.meeting.date}</span><h2>{organization.meeting.title}</h2><p>{organization.meeting.summary}</p><Link href="/impact" className="text-link">Read the community update<ArrowRight /></Link></div>
+    <p>Approved reports and educational resources will be shared as they become available.</p>
+  </section></main>
 }
 
 function GalleryPage() {
@@ -306,11 +332,11 @@ function GalleryPage() {
 }
 
 function InvolvedPage({ t }: { t: Copy }) {
-  return <main><PageHero eyebrow="GET INVOLVED" title="A stronger circle starts with people." description="There are many ways to contribute to a future where care, dignity and opportunity are shared." image="/community-support.png" alt="Community support and connection" /><section className="section-space page-width"><div className="involved-options"><article id="volunteer"><span>01 / VOLUNTEER</span><h2>{t.volunteer}</h2><p>Offer professional skills, practical support or time. Volunteer opportunities will be confirmed as the organization secures registration and develops safeguarding procedures.</p><Link href="/contact" className="text-link">Start a conversation<ArrowRight /></Link></article><article id="partner"><span>02 / PARTNER</span><h2>{t.partner}</h2><p>Health facilities, community organizations, schools, employers, public institutions and donors can help shape responsible, locally grounded programmes.</p><Link href="/contact" className="text-link">Discuss a partnership<ArrowRight /></Link></article><article><span>03 / SUPPORT</span><h2>{t.donate}</h2><p>Funding approaches are being developed. We will share approved channels and clear accountability information before accepting public donations.</p><Link href="/donate" className="text-link">Read our funding note<ArrowRight /></Link></article></div></section><FinalCta t={t} /></main>
+  return <main><PageHero eyebrow="GET INVOLVED" title="Get involved with AGASEKE" description="Help improve mental health access, family support and social inclusion in Rwanda." image="/community-support.png" alt="Community support and connection" /><section className="section-space page-width"><div className="involved-options"><article id="volunteer"><span>01 / VOLUNTEER</span><h2>{t.volunteer}</h2><p>Offer professional skills, practical support or time. Volunteer opportunities will be confirmed as the organization secures registration and develops safeguarding procedures.</p><Link href="/contact" className="text-link">Start a conversation<ArrowRight /></Link></article><article id="partner"><span>02 / PARTNER</span><h2>{t.partner}</h2><p>We welcome collaboration with healthcare facilities, local authorities, educational institutions, civil society and development partners.</p><Link href="/contact" className="text-link">Discuss a partnership<ArrowRight /></Link></article><article><span>03 / SUPPORT</span><h2>{t.donate}</h2><p>Funding approaches are being developed. We will share approved channels and clear accountability information before accepting public donations.</p><Link href="/donate" className="text-link">Read our funding note<ArrowRight /></Link></article></div></section><FinalCta t={t} /></main>
 }
 
 function ContactPage({ t, email, setEmail, formMessage, setFormMessage }: { t: Copy; email: string; setEmail: (value: string) => void; formMessage: string; setFormMessage: (value: string) => void }) {
-  return <main><PageHero eyebrow="CONTACT" title="Let’s build a more connected response." description="For partnership discussions, volunteering or general enquiries, reach out to the proposed organization." image="/community-gathering.png" alt="Community members gathering together" /><section className="section-space page-width contact-grid"><div><span className="eyebrow"><Tr>HEADQUARTERS</Tr></span><h2><EditorialTitle text="Rooted in Musanze. Looking toward Rwanda."/></h2><address>Burera Village<br />Ruhengeri Cell, Muhoza Sector<br />Musanze District, Northern Province<br />Republic of Rwanda</address><span className="eyebrow">ORGANIZATIONAL STATUS</span><p>{t.proposalStatus}</p><p className="form-notice">{t.formNotice}</p></div><form className="contact-form" onSubmit={(event) => { event.preventDefault(); setFormMessage(t.formNotice) }}><span className="eyebrow">SEND A NOTE</span><label htmlFor="contact-name"><Tr>Your name</Tr></label><input id="contact-name" name="name" autoComplete="name" required /><label htmlFor="contact-email"><Tr>Email address</Tr></label><input id="contact-email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} /><label htmlFor="contact-topic">I’m interested in</label><select id="contact-topic" name="topic"><option><Tr>Partnership</Tr></option><option><Tr>Volunteering</Tr></option><option><Tr>General enquiry</Tr></option></select><label htmlFor="contact-message"><Tr>Message</Tr></label><textarea id="contact-message" name="message" rows={5} required /><p className="form-notice">{t.formNotice}</p><button className="button button-green" type="submit">{t.contactUs}<ArrowRight /></button>{formMessage && <p className="form-feedback" role="status">{formMessage}</p>}</form></section></main>
+  return <main><PageHero eyebrow="CONTACT" title="Contact AGASEKE Community" description="Connect with us about community support, partnerships or volunteering." image="/community-gathering.png" alt="Community members gathering together" /><section className="section-space page-width contact-grid"><div><span className="eyebrow"><Tr>HEADQUARTERS</Tr></span><h2><EditorialTitle text="Our headquarters in Musanze"/></h2><address>Burera Village<br />Ruhengeri Cell, Muhoza Sector<br />Musanze District, Northern Province<br />Republic of Rwanda</address><span className="eyebrow">ORGANIZATIONAL STATUS</span><p>{t.proposalStatus}</p><p className="form-notice">{t.formNotice}</p></div><form className="contact-form" onSubmit={(event) => { event.preventDefault(); setFormMessage(t.formNotice) }}><span className="eyebrow">SEND A NOTE</span><label htmlFor="contact-name"><Tr>Your name</Tr></label><input id="contact-name" name="name" autoComplete="name" required /><label htmlFor="contact-email"><Tr>Email address</Tr></label><input id="contact-email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} /><label htmlFor="contact-topic">I’m interested in</label><select id="contact-topic" name="topic"><option><Tr>Partnership</Tr></option><option><Tr>Volunteering</Tr></option><option><Tr>General enquiry</Tr></option></select><label htmlFor="contact-message"><Tr>Message</Tr></label><textarea id="contact-message" name="message" rows={5} required /><p className="form-notice">{t.formNotice}</p><button className="button button-green" type="submit">{t.contactUs}<ArrowRight /></button>{formMessage && <p className="form-feedback" role="status">{formMessage}</p>}</form></section></main>
 }
 
 function DonatePage({ t }: { t: Copy }) {
@@ -325,8 +351,8 @@ function DonatePage({ t }: { t: Copy }) {
   return <main style={{background:'#fff',color:'#202820',padding:'56px 20px 72px'}}>
     <div style={{maxWidth:380,margin:'0 auto',fontFamily:'inherit'}}>
       <h1 style={{fontFamily:'inherit',fontSize:26,lineHeight:1.25,fontWeight:700,margin:'0 0 14px'}}>Support <em className="ag-editorial-accent" style={{color:"#07543f"}}>AGASEKE Community</em></h1>
-      <p style={{fontSize:15,lineHeight:1.65,margin:'0 0 16px'}}>Help build a Rwanda where people facing mental health challenges can access care, dignity and opportunities to thrive.</p>
-      <p style={{fontSize:14,lineHeight:1.6,margin:'0 0 24px',color:'#53645b'}}>Thank you for your support. Secure donation channels, including Mobile Money, will be available after registration and payment approval.</p>
+      <p style={{fontSize:15,lineHeight:1.65,margin:'0 0 16px'}}>Your support can help address barriers to mental healthcare, transport, family support, education and sustainable livelihoods.</p>
+      <p style={{fontSize:14,lineHeight:1.6,margin:'0 0 24px',color:'#53645b'}}>Online giving is not yet available. Approved donation channels will be shared when ready.</p>
       <form onSubmit={e=>{e.preventDefault();setNotice(true)}} style={{display:'grid',gap:14}}>
         <span style={{fontWeight:600}}>Frequency</span>
         <div style={{display:'flex',gap:10}}>{['One-Time','Monthly'].map(v=><div key={v} style={{display:'flex',flex:1}}>{choice(v,frequency===v,()=>setFrequency(v))}</div>)}</div>
@@ -346,7 +372,7 @@ function DonatePage({ t }: { t: Copy }) {
 }
 
 function AdminPage({ t }: { t: Copy }) {
-  return <main className="admin-page"><div className="admin-top"><Link href="/" className="brand"><Image src="/agaseke-logo-source.png" alt="AGASEKE Community" width={54} height={54} /><span className="brand-caption"><strong>AGASEKE</strong><span>CONTENT STUDIO</span></span></Link><span className="status-tag">PREVIEW MODE</span></div><section className="admin-welcome"><span className="eyebrow">ADMINISTRATION · CONCEPT</span><h1><EditorialTitle text={t.adminPreview}/></h1><p>{t.adminNotice}</p></section><div className="admin-warning"><strong>Not ready for live publishing</strong><span>No login, database, file storage or publishing controls are connected. This dashboard is a layout prototype only.</span></div><section className="admin-metrics"><div><span>PUBLIC STORIES</span><strong>0</strong><i>None published</i></div><div><span>CONFIRMED PARTNERS</span><strong>0</strong><i>Section hidden on public site</i></div><div><span>VERIFIED REPORTS</span><strong>0</strong><i>None published</i></div><div><span>DISTRICT COVERAGE</span><strong>0</strong><i>None confirmed</i></div></section><div className="admin-grid"><AdminPanel title="Content & updates" label="Stories, events, notices" /><AdminPanel title="Programs" label="7 programme descriptions" /><AdminPanel title="Impact reporting" label="Targets and verified actuals" /><AdminPanel title="Partners & team" label="Verified profiles only" /><AdminPanel title="Resources" label="Approved public downloads" /><AdminPanel title="Site languages" label="English · Kinyarwanda · French" /></div><Link className="text-link" href="/">Return to public website<ArrowRight /></Link></main>
+  return <main className="admin-page"><div className="admin-top"><Link href="/" className="brand"><Image src="/agaseke-logo-source.png" alt="AGASEKE Community" width={54} height={54} /><span className="brand-caption"><strong>AGASEKE</strong><span>CONTENT STUDIO</span></span></Link><span className="status-tag">PREVIEW MODE</span></div><section className="admin-welcome"><span className="eyebrow">ADMINISTRATION · CONCEPT</span><h1><EditorialTitle text={t.adminPreview}/></h1><p>{t.adminNotice}</p></section><div className="admin-warning"><strong>Not ready for live publishing</strong><span>No login, database, file storage or publishing controls are connected. This dashboard is a layout prototype only.</span></div><section className="admin-metrics"><div><span>PUBLIC STORIES</span><strong>0</strong><i>None published</i></div><div><span>CONFIRMED PARTNERS</span><strong>0</strong><i>Section hidden on public site</i></div><div><span>VERIFIED REPORTS</span><strong>0</strong><i>None published</i></div><div><span>DISTRICT COVERAGE</span><strong>0</strong><i>None confirmed</i></div></section><div className="admin-grid"><AdminPanel title="Content & updates" label="Stories, events, notices" /><AdminPanel title="Programs" label="5 programme descriptions" /><AdminPanel title="Impact reporting" label="Targets and verified actuals" /><AdminPanel title="Partners & team" label="Verified profiles only" /><AdminPanel title="Resources" label="Approved public downloads" /><AdminPanel title="Site languages" label="English" /></div><Link className="text-link" href="/">Return to public website<ArrowRight /></Link></main>
 }
 
 function AdminPanel({ title, label }: { title: string; label: string }) { return <article className="admin-panel"><div><span className="admin-panel-icon">A</span><span className="status-tag">NOT CONNECTED</span></div><h2>{title}</h2><p>{label}</p><button type="button" disabled>Editing unavailable</button></article> }
@@ -358,7 +384,7 @@ function PageHero({ eyebrow, title, description, image, alt }: { eyebrow: string
 function InvolveCard({ href, number, title, description }: { href: string; number: string; title: string; description: string }) { return <Link href={href} className="involve-card"><span>{number}</span><h3>{title}</h3><p>{description}</p><ArrowUpRight aria-hidden="true" /></Link> }
 
 function Footer({ nav, t }: { nav: (typeof navTranslations)[Language]; t: Copy }) {
-  return <footer className="site-footer"><div className="page-width footer-main"><div className="footer-brand"><Link href="/" className="brand"><Image src="/agaseke-logo-source.png" alt="AGASEKE Community" width={62} height={62} /><span className="brand-caption"><strong>AGASEKE</strong><span>COMMUNITY</span></span></Link><p>Together We Heal, Grow and Belong.</p><span className="status-tag status-light">PROPOSED ORGANIZATION</span></div><div className="footer-links"><span className="eyebrow light"><Tr>EXPLORE</Tr></span>{links.slice(1).map(([href, key]) => <Link key={href} href={href}>{nav[key]}</Link>)}</div><div className="footer-links"><span className="eyebrow light"><Tr>CONNECT</Tr></span><Link href="/get-involved">{nav.involved}</Link><Link href="/contact">{t.contactUs}</Link><Link href="/donate">{nav.donate}</Link></div><div className="footer-address"><span className="eyebrow light">RWANDA</span><p>Burera Village, Ruhengeri Cell<br />Muhoza Sector, Musanze District<br />Northern Province</p><Link href="/about#registration"><Tr>Registration status</Tr><ArrowUpRight /></Link></div></div><div className="page-width footer-bottom"><span>© {new Date().getFullYear()} AGASEKE Community · Proposed organization, subject to registration approval.</span><span>Care · Protection · Inclusion · Empowerment</span></div></footer>
+  return <footer className="site-footer"><div className="page-width footer-main"><div className="footer-brand"><Link href="/" className="brand"><Image src="/agaseke-logo-source.png" alt="AGASEKE Community" width={62} height={62} /><span className="brand-caption"><strong>AGASEKE</strong><span>COMMUNITY</span></span></Link><p>Together We Heal, Grow and Belong.</p></div><div className="footer-links"><span className="eyebrow light"><Tr>EXPLORE</Tr></span>{links.slice(1).map(([href, key]) => <Link key={href} href={href}>{nav[key]}</Link>)}</div><div className="footer-links"><span className="eyebrow light"><Tr>CONNECT</Tr></span><Link href="/get-involved">{nav.involved}</Link><Link href="/contact">{t.contactUs}</Link><Link href="/donate">{nav.donate}</Link></div><div className="footer-address"><span className="eyebrow light">RWANDA</span><p>Burera Village, Ruhengeri Cell<br />Muhoza Sector, Musanze District<br />Northern Province</p><Link href="/about#registration"><Tr>Registration status</Tr><ArrowUpRight /></Link></div></div><div className="page-width footer-bottom"><span>© {new Date().getFullYear()} AGASEKE Community · Registration approval not confirmed.</span><span>Care · Dignity · Inclusion</span></div></footer>
 }
 
 function NotFound() { return <main className="not-found page-width"><span className="eyebrow">404 — NOT FOUND</span><h1>This page isn’t woven into the site yet.</h1><Link href="/" className="button button-green">Return home<ArrowRight /></Link></main> }
