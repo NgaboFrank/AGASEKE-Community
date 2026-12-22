@@ -88,7 +88,7 @@ function EditorialTitle({text}: {text:string}) {
 function HomePage({ t, language }: { t: Copy; language: Language }) {
   return <main className="simple-home">
     <section className="home-hero">
-      <Image src="/community-gathering.png" alt="Rwandan community members listening and sharing in conversation" fill priority sizes="100vw" className="hero-photo" />
+      <Image src="/community-gathering-real.webp" alt="AGASEKE Community group photograph" fill priority sizes="100vw" className="hero-photo" style={{objectPosition:'center 40%'}} />
       <div className="hero-wash" />
       <div className="hero-content page-width"><span className="eyebrow light">{t.kicker}</span><h1><EditorialTitle text={t.headline}/></h1><p>{t.intro}</p><div className="hero-actions"><Link href="/donate" className="button button-gold">{t.support}<ArrowUpRight aria-hidden="true" /></Link><Link href="/programs" className="button button-outline-light">{t.discover}<ArrowRight aria-hidden="true" /></Link></div></div>
       
