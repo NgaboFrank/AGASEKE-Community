@@ -136,8 +136,57 @@ function HomePage({ t, language }: { t: Copy; language: Language }) {
         <Link href="/impact" className="text-link">Read the community update<ArrowRight aria-hidden="true" /></Link>
       </div>
     </section>
-    <FinalCta t={t} />
+    <HomeImpact />
   </main>
+}
+
+function HomeImpact() {
+  return <section className="ag-home-impact" aria-labelledby="ag-home-impact-title">
+    <style>{`
+      .ag-home-impact{background:#f8f5ed;padding:clamp(46px,6vw,84px) 0;color:#202820}
+      .ag-home-impact .ag-impact-intro{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2.4fr) minmax(120px,1fr);align-items:center;gap:24px;max-width:1100px;margin:0 auto 34px}
+      .ag-home-impact .ag-impact-heading{text-align:center}
+      .ag-home-impact .ag-impact-heading h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,5vw,66px);line-height:1.08;margin:0 0 14px;color:#07543f}
+      .ag-home-impact .ag-impact-heading p{font-size:15px;color:#526158;margin:0 auto;max-width:410px;line-height:1.6}
+      .ag-home-impact .ag-impact-photo{position:relative;aspect-ratio:1;width:min(100%,164px);margin:auto;border-radius:48% 52% 43% 57% / 51% 46% 54% 49%;overflow:hidden;background:#caa34e;transform:rotate(-6deg)}
+      .ag-home-impact .ag-impact-photo:last-child{width:min(100%,135px);border-radius:57% 43% 54% 46% / 43% 57% 43% 57%;background:#789c82;transform:rotate(8deg)}
+      .ag-home-impact .ag-impact-photo img{inset:9px!important;width:calc(100% - 18px)!important;height:calc(100% - 18px)!important;border-radius:50%;object-fit:cover;transform:rotate(6deg)}
+      .ag-home-impact .ag-impact-photo:last-child img{transform:rotate(-8deg)}
+      .ag-home-impact .ag-impact-panel{max-width:980px;margin:auto;background:#07543f;border-radius:26px;padding:clamp(24px,4vw,42px);display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(25px,4vw,52px);align-items:center;color:#fff}
+      .ag-home-impact .ag-impact-message h3{font-family:'Playfair Display',Georgia,serif;color:#fff;font-weight:500;font-size:clamp(26px,3vw,40px);line-height:1.16;margin:0 0 16px}
+      .ag-home-impact .ag-impact-message h3 em{font-weight:400;color:#e9c66d}
+      .ag-home-impact .ag-impact-message p{color:#e3eee7;font-size:15px;line-height:1.7;margin:0;max-width:440px}
+      .ag-home-impact .ag-impact-actions{background:#fcfaf3;border-radius:19px;padding:22px;display:grid;gap:10px}
+      .ag-home-impact .ag-impact-actions a{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #07543f;border-radius:9px;padding:12px 16px;min-height:46px;text-decoration:none;color:#07543f;font-weight:750;font-size:13px;transition:background .18s,color .18s}
+      .ag-home-impact .ag-impact-actions a:last-child{background:#e9c66d;border-color:#e9c66d}
+      .ag-home-impact .ag-impact-actions a:hover{background:#07543f;color:white}
+      .ag-home-impact .ag-impact-actions a:focus-visible{outline:3px solid #bc9340;outline-offset:3px}
+      .ag-home-impact .ag-impact-actions svg{width:17px;height:17px;flex:none}
+      @media(max-width:700px){.ag-home-impact .ag-impact-intro{grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}.ag-home-impact .ag-impact-heading{grid-column:1/-1;grid-row:1}.ag-home-impact .ag-impact-photo,.ag-home-impact .ag-impact-photo:last-child{width:98px}.ag-home-impact .ag-impact-panel{grid-template-columns:1fr;gap:24px;border-radius:18px}.ag-home-impact .ag-impact-message{text-align:center}.ag-home-impact .ag-impact-message p{margin:auto}.ag-home-impact .ag-impact-actions{padding:16px;border-radius:13px}}
+      @media(prefers-reduced-motion:reduce){.ag-home-impact .ag-impact-actions a{transition:none}}
+    `}</style>
+    <div className="page-width">
+      <div className="ag-impact-intro">
+        <div className="ag-impact-photo"><Image src="/community-gathering.png" alt="" fill sizes="164px"/></div>
+        <div className="ag-impact-heading">
+          <h2 id="ag-home-impact-title">Make an <em className="ag-editorial-accent">impact.</em></h2>
+          <p>Help build a community where everyone can heal, grow and belong.</p>
+        </div>
+        <div className="ag-impact-photo"><Image src="/community-support.png" alt="" fill sizes="135px"/></div>
+      </div>
+      <div className="ag-impact-panel">
+        <div className="ag-impact-message">
+          <h3>Better mental health starts <em>with all of us.</em></h3>
+          <p>Your involvement can help expand access to mental healthcare, strengthen families and create opportunities for vulnerable people in Rwanda.</p>
+        </div>
+        <div className="ag-impact-actions" aria-label="Ways to make an impact">
+          <Link href="/impact">Our impact<ArrowRight aria-hidden="true"/></Link>
+          <Link href="/get-involved">Get involved<ArrowRight aria-hidden="true"/></Link>
+          <Link href="/donate">Donate<ArrowUpRight aria-hidden="true"/></Link>
+        </div>
+      </div>
+    </div>
+  </section>
 }
 
 function NewsletterSection({ t }: { t: Copy }) {
