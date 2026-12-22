@@ -224,7 +224,7 @@ function AboutIntro() {
         <span className="ag-about-label"><i aria-hidden="true"/>Who we are</span>
         <h1>About <em>Agaseke Community</em></h1>
         <p className="ag-about-copy" onPointerLeave={()=>setProgress(0)}>{organization.about.split(' ').map((word,index,words)=><span key={index} className="ag-about-word" onPointerEnter={()=>setProgress(index+1)} style={{opacity:Math.max(.75,Math.min(1,(progress-index)*.25+.75))}}>{word}{index<words.length-1?' ':''}</span>)}</p>
-        <div className="ag-about-photos">{[{src:'/agaseke-weaving.png',alt:'Traditional basket weaving'},{src:'/community-gathering.png',alt:'Community gathering illustration'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>
+        <div className="ag-about-photos">{[{src:'/agaseke-weaving.png',alt:'Traditional basket weaving'},{src:'/community-gathering-real.webp',alt:'AGASEKE Community group photograph'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>
         
       </div>
     </section>
@@ -368,6 +368,7 @@ function ResourcesPage({ t }: { t: Copy }) {
 function GalleryPage() {
   const [active, setActive] = useState<number | null>(null)
   const photos = [
+    {src:'/community-gathering-real.webp',title:'Community gathering',alt:'Group photograph of AGASEKE Community members and guests'},
     {src:'/community-gathering.png',title:'Community & connection',alt:'Illustration of community members sharing a conversation'},
     {src:'/agaseke-weaving.png',title:'Culture & resilience',alt:'Illustration of traditional Agaseke basket weaving'},
     {src:'/community-support.png',title:'Care & belonging',alt:'Illustration of community support'},
@@ -380,6 +381,18 @@ function GalleryPage() {
       .ag-gallery-heading{max-width:620px;margin-bottom:56px}
       .ag-gallery-heading h1{font-size:clamp(36px,5vw,64px);line-height:1.1;margin:0 0 14px;font-weight:650}
       .ag-gallery-heading p{color:#e2eee8;font-size:15px;line-height:1.7}
+      .ag-gallery-feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-bottom:64px}
+      .ag-gallery-feature figure{margin:0;min-width:0}
+      .ag-gallery-feature .ag-gallery-real-photo{position:relative;display:block;width:100%;aspect-ratio:4/3;border:0;border-radius:20px;overflow:hidden;cursor:zoom-in;background:#164d40}
+      .ag-gallery-real-photo img{object-fit:contain}
+      .ag-gallery-feature video{display:block;width:100%;aspect-ratio:4/3;border-radius:20px;background:#071d17;object-fit:contain}
+      .ag-gallery-feature figcaption{padding:16px 0 0;color:#eef4ef;font-size:15px;font-weight:600}
+      .ag-gallery-feature figcaption small{display:block;color:#c3d5ca;font-size:13px;font-weight:400;margin-top:5px}
+      .ag-gallery-feature button:focus-visible,.ag-gallery-feature video:focus-visible{outline:2px solid #e9c66d;outline-offset:5px}
+      .ag-gallery-themes{margin-bottom:24px}
+      .ag-gallery-themes h2{font-size:26px;margin:0 0 8px}
+      .ag-gallery-themes p{color:#c3d5ca;font-size:14px;margin:0}
+      @media(max-width:700px){.ag-gallery-feature{grid-template-columns:1fr;gap:28px;margin-bottom:44px}.ag-gallery-feature video{aspect-ratio:16/9}}
       .ag-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 7%;align-items:start}
       .ag-gallery-item:nth-child(even){margin-top:76px}
       .ag-gallery-photo{position:relative;display:block;width:100%;aspect-ratio:5/4;border:0;border-radius:24px;overflow:hidden;background:#164d40;cursor:zoom-in}
@@ -398,9 +411,13 @@ function GalleryPage() {
       @media(max-width:700px){.ag-gallery{padding:40px 0 56px}.ag-gallery-grid{grid-template-columns:1fr;gap:40px}.ag-gallery-item:nth-child(even){margin-top:0}.ag-gallery-item:nth-child(even) .ag-gallery-photo{aspect-ratio:5/4}.ag-gallery-heading{margin-bottom:32px}}
     `}</style>
     <div className="page-width">
-      <div className="ag-gallery-heading"><h1>Our <em className="ag-editorial-accent">Gallery</em></h1><p>Care, culture and community — the values that inspire AGASEKE.</p></div>
-      <div className="ag-gallery-grid">{photos.map((photo,i)=><article className="ag-gallery-item" key={photo.src}><button className="ag-gallery-photo" onClick={()=>setActive(i)} aria-label={'View '+photo.title}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:700px) 90vw, 45vw" /></button><h2>{photo.title}</h2><button className="ag-gallery-view" onClick={()=>setActive(i)}>View photo</button></article>)}</div>
-      <p className="ag-gallery-note">Images are illustrative and do not depict actual AGASEKE programme activities.</p>
+      <div className="ag-gallery-heading"><h1>Our <em className="ag-editorial-accent">Gallery</em></h1><p>Moments of community, connection and togetherness.</p></div>
+      <div className="ag-gallery-feature" aria-label="Community photographs and video">
+        <figure><button className="ag-gallery-real-photo" onClick={()=>setActive(0)} aria-label="View full community gathering photograph"><Image src={photos[0].src} alt={photos[0].alt} fill sizes="(max-width:700px) 90vw, 48vw" /></button><figcaption>Community gathering</figcaption></figure>
+        <figure><video controls playsInline preload="metadata" poster="/community-gathering-poster.webp" aria-label="Community gathering video, silent clip"><source src="/community-gathering-real.mp4" type="video/mp4" />Your browser does not support video playback.</video><figcaption>Community in conversation<small>Short silent video</small></figcaption></figure>
+      </div>
+      <div className="ag-gallery-themes"><h2>Community themes</h2><p>The images below represent the values and priorities of AGASEKE.</p></div>
+      <div className="ag-gallery-grid">{photos.slice(1).map((photo,i)=><article className="ag-gallery-item" key={photo.src}><button className="ag-gallery-photo" onClick={()=>setActive(i+1)} aria-label={'View '+photo.title}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:700px) 90vw, 45vw" /></button><h2>{photo.title}</h2><button className="ag-gallery-view" onClick={()=>setActive(i+1)}>View photo</button></article>)}</div>
     </div>
     {active!==null&&<div className="ag-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={()=>setActive(null)}><button autoFocus className="ag-lightbox-close" onClick={()=>setActive(null)}>Close</button><div className="ag-lightbox-inner" onClick={e=>e.stopPropagation()}><div className="ag-lightbox-image"><Image src={photos[active].src} alt={photos[active].alt} fill sizes="90vw" style={{objectFit:'contain'}} /></div><h2>{photos[active].title}</h2><div className="ag-lightbox-controls"><button onClick={()=>setActive((active+photos.length-1)%photos.length)}>Previous</button><button onClick={()=>setActive((active+1)%photos.length)}>Next</button></div></div></div>}
   </main>
