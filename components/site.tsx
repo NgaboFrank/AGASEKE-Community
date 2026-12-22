@@ -224,7 +224,7 @@ function AboutIntro() {
         <span className="ag-about-label"><i aria-hidden="true"/>Who we are</span>
         <h1>About <em>Agaseke Community</em></h1>
         <p className="ag-about-copy" onPointerLeave={()=>setProgress(0)}>{organization.about.split(' ').map((word,index,words)=><span key={index} className="ag-about-word" onPointerEnter={()=>setProgress(index+1)} style={{opacity:Math.max(.75,Math.min(1,(progress-index)*.25+.75))}}>{word}{index<words.length-1?' ':''}</span>)}</p>
-        <div className="ag-about-photos">{[{src:'/agaseke-weaving.png',alt:'Traditional basket weaving'},{src:'/community-gathering-real.webp',alt:'AGASEKE Community group photograph'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>
+        <div className="ag-about-photos">{[{src:'/community-team-moment.webp',alt:'AGASEKE Community members gathering outdoors'},{src:'/community-gathering-real.webp',alt:'AGASEKE Community group photograph'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>
         
       </div>
     </section>
