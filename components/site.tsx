@@ -96,10 +96,34 @@ function HomePage({ t, language }: { t: Copy; language: Language }) {
 
     <AboutIntro />
 
-    <section className="programs-section section-space">
-      <style>{`@media(min-width:941px){.simple-home .program-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.simple-home .program-grid>.program-card{grid-column:span 2}.simple-home .program-grid>.program-card:nth-child(4){grid-column:2/span 2}.simple-home .program-grid>.program-card:nth-child(5){grid-column:4/span 2}}`}</style>
-      <div className="page-width"><div className="section-heading-row"><div><h2><EditorialTitle text={t.programsTitle}/></h2><p className="section-intro">{t.programsIntro}</p></div><Link href="/programs" className="text-link desktop-link">{t.discover}<ArrowRight aria-hidden="true" /></Link></div>
-        <div className="program-grid">{programs.map((item, index) => <ProgramCard key={item.slug} program={item} index={index} readMore={t.readMore} />)}</div>
+    <section className="programs-section ag-program-preview">
+      <style>{`
+        .ag-program-preview{padding:clamp(44px,5vw,72px) 0}
+        .ag-program-preview .section-heading-row{margin-bottom:32px}
+        .ag-program-preview .section-heading-row h2{font-size:clamp(30px,3.7vw,48px)}
+        .ag-program-preview-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,28px);align-items:start}
+        .ag-program-preview-link{display:flex;flex-direction:column;align-items:center;gap:17px;text-align:center;color:#07543f;text-decoration:none;min-width:0;padding:8px 4px;outline-offset:5px}
+        .ag-program-preview-picture{position:relative;width:min(100%,152px);aspect-ratio:1;background:#07543f;border-radius:46% 54% 50% 50% / 52% 47% 53% 48%;transition:transform .22s ease;overflow:hidden}
+        .ag-program-preview-picture img{position:absolute!important;inset:9px!important;width:calc(100% - 18px)!important;height:calc(100% - 18px)!important;border:3px solid #d9ae43;border-radius:50%;object-fit:cover}
+        .ag-program-preview-link:nth-child(2) .ag-program-preview-picture{background:#8caa8b;border-radius:55% 45% 46% 54% / 47% 52% 48% 53%}
+        .ag-program-preview-link:nth-child(3) .ag-program-preview-picture{background:#bc9340;border-radius:49% 51% 58% 42% / 53% 41% 59% 47%}
+        .ag-program-preview-link:nth-child(4) .ag-program-preview-picture{background:#326c57;border-radius:57% 43% 48% 52% / 42% 55% 45% 58%}
+        .ag-program-preview-link:nth-child(5) .ag-program-preview-picture{background:#b2b99a;border-radius:43% 57% 53% 47% / 54% 43% 57% 46%}
+        .ag-program-preview-link span{font-size:13px;font-weight:750;letter-spacing:.055em;text-transform:uppercase;line-height:1.45;max-width:200px}
+        .ag-program-preview-link:hover .ag-program-preview-picture{transform:translateY(-4px)}
+        .ag-program-preview-link:hover span{text-decoration:underline;text-underline-offset:4px}
+        @media(max-width:760px){.ag-program-preview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}.ag-program-preview-picture{width:min(100%,126px)}}
+        @media(max-width:440px){.ag-program-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ag-program-preview-link:last-child{grid-column:1/-1;justify-self:center;width:50%}.ag-program-preview-link span{font-size:11px}.ag-program-preview-picture{width:min(100%,116px)}}
+        @media(prefers-reduced-motion:reduce){.ag-program-preview-picture{transition:none}}
+      `}</style>
+      <div className="page-width">
+        <div className="section-heading-row"><div><h2><EditorialTitle text={t.programsTitle}/></h2><p className="section-intro">{t.programsIntro}</p></div><Link href="/programs" className="text-link desktop-link">{t.discover}<ArrowRight aria-hidden="true" /></Link></div>
+        <div className="ag-program-preview-grid">
+          {programs.map((item,index)=><Link key={item.slug} href={`/programs/${item.slug}`} className="ag-program-preview-link" aria-label={item.title}>
+            <div className="ag-program-preview-picture"><Image src={item.image} alt="" fill sizes="152px" /></div>
+            <span>{['Mental health care','Family support','Awareness & inclusion','Education & livelihoods','Community partnerships'][index] || item.title}</span>
+          </Link>)}
+        </div>
       </div>
     </section>
 
