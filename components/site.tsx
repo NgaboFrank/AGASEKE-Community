@@ -335,8 +335,58 @@ function InvolvedPage({ t }: { t: Copy }) {
   return <main><PageHero eyebrow="GET INVOLVED" title="Get involved with AGASEKE" description="Help improve mental health access, family support and social inclusion in Rwanda." image="/community-support.png" alt="Community support and connection" /><section className="section-space page-width"><div className="involved-options"><article id="volunteer"><span>01 / VOLUNTEER</span><h2>{t.volunteer}</h2><p>Offer professional skills, practical support or time. Volunteer opportunities will be confirmed as the organization secures registration and develops safeguarding procedures.</p><Link href="/contact" className="text-link">Start a conversation<ArrowRight /></Link></article><article id="partner"><span>02 / PARTNER</span><h2>{t.partner}</h2><p>We welcome collaboration with healthcare facilities, local authorities, educational institutions, civil society and development partners.</p><Link href="/contact" className="text-link">Discuss a partnership<ArrowRight /></Link></article><article><span>03 / SUPPORT</span><h2>{t.donate}</h2><p>Funding approaches are being developed. We will share approved channels and clear accountability information before accepting public donations.</p><Link href="/donate" className="text-link">Read our funding note<ArrowRight /></Link></article></div></section><FinalCta t={t} /></main>
 }
 
-function ContactPage({ t, email, setEmail, formMessage, setFormMessage }: { t: Copy; email: string; setEmail: (value: string) => void; formMessage: string; setFormMessage: (value: string) => void }) {
-  return <main><PageHero eyebrow="CONTACT" title="Contact AGASEKE Community" description="Connect with us about community support, partnerships or volunteering." image="/community-gathering.png" alt="Community members gathering together" /><section className="section-space page-width contact-grid"><div><span className="eyebrow"><Tr>HEADQUARTERS</Tr></span><h2><EditorialTitle text="Our headquarters in Musanze"/></h2><address>Burera Village<br />Ruhengeri Cell, Muhoza Sector<br />Musanze District, Northern Province<br />Republic of Rwanda</address><span className="eyebrow">ORGANIZATIONAL STATUS</span><p>{t.proposalStatus}</p><p className="form-notice">{t.formNotice}</p></div><form className="contact-form" onSubmit={(event) => { event.preventDefault(); setFormMessage(t.formNotice) }}><span className="eyebrow">SEND A NOTE</span><label htmlFor="contact-name"><Tr>Your name</Tr></label><input id="contact-name" name="name" autoComplete="name" required /><label htmlFor="contact-email"><Tr>Email address</Tr></label><input id="contact-email" name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} /><label htmlFor="contact-topic">I’m interested in</label><select id="contact-topic" name="topic"><option><Tr>Partnership</Tr></option><option><Tr>Volunteering</Tr></option><option><Tr>General enquiry</Tr></option></select><label htmlFor="contact-message"><Tr>Message</Tr></label><textarea id="contact-message" name="message" rows={5} required /><p className="form-notice">{t.formNotice}</p><button className="button button-green" type="submit">{t.contactUs}<ArrowRight /></button>{formMessage && <p className="form-feedback" role="status">{formMessage}</p>}</form></section></main>
+const contactEmail = 'agasekecommunity@gmail.com'
+const instagramURL = 'https://www.instagram.com/agasekecommunity/'
+
+function ContactPage({ email, setEmail, formMessage, setFormMessage }: { t: Copy; email: string; setEmail: (value: string) => void; formMessage: string; setFormMessage: (value: string) => void }) {
+  return <main>
+    <PageHero eyebrow="CONTACT" title="Contact AGASEKE Community" description="Connect with us about community support, partnerships or volunteering." image="/community-gathering.png" alt="Community members gathering together" />
+    <section className="section-space page-width contact-grid">
+      <div>
+        <span className="eyebrow">HEADQUARTERS</span>
+        <h2><EditorialTitle text="Our headquarters in Musanze"/></h2>
+        <address>Burera Village<br />Ruhengeri Cell, Muhoza Sector<br />Musanze District, Northern Province<br />Republic of Rwanda</address>
+        <div style={{display:'grid',gap:20,marginBottom:32}}>
+          <div>
+            <span className="eyebrow" style={{display:'block',marginBottom:7}}>EMAIL</span>
+            <a href={'mailto:'+contactEmail} style={{color:'#07543f',fontWeight:600,overflowWrap:'anywhere'}}>{contactEmail}</a>
+          </div>
+          <div>
+            <span className="eyebrow" style={{display:'block',marginBottom:7}}>INSTAGRAM</span>
+            <a href={instagramURL} target="_blank" rel="noopener noreferrer" className="text-link">@agasekecommunity<ArrowUpRight aria-hidden="true"/></a>
+          </div>
+        </div>
+        <span className="eyebrow">ORGANIZATIONAL STATUS</span>
+        <p>{keyTranslations.en.proposalStatus}</p>
+      </div>
+      <form className="contact-form" onSubmit={(event) => {
+        event.preventDefault()
+        const data = new FormData(event.currentTarget)
+        const name = String(data.get('name') || '').trim()
+        const sender = String(data.get('email') || '').trim()
+        const topic = String(data.get('topic') || 'General enquiry')
+        const message = String(data.get('message') || '').trim()
+        const subject = 'AGASEKE Community enquiry: ' + topic
+        const body = ['Name: ' + name, 'Email: ' + sender, 'Topic: ' + topic, '', message].join('\n')
+        const draft = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+        setFormMessage('Your email draft is ready. Review it and press Send in your email app.')
+        window.location.href = draft
+      }}>
+        <span className="eyebrow">SEND A MESSAGE</span>
+        <label htmlFor="contact-name">Your name</label>
+        <input id="contact-name" name="name" autoComplete="name" required maxLength={100}/>
+        <label htmlFor="contact-email">Email address</label>
+        <input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} />
+        <label htmlFor="contact-topic">I’m interested in</label>
+        <select id="contact-topic" name="topic"><option>Partnership</option><option>Volunteering</option><option>General enquiry</option><option>Community support</option><option>Donation enquiry</option></select>
+        <label htmlFor="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows={5} required maxLength={1500}/>
+        <p style={{fontSize:13,color:'#526158',margin:'4px 0'}}>Opens an email draft addressed to <strong>{contactEmail}</strong>. Please avoid including confidential medical information.</p>
+        <button className="button button-green" type="submit">Open email draft<ArrowRight aria-hidden="true"/></button>
+        {formMessage && <p className="form-feedback" role="status">{formMessage} If it did not open, <a href={'mailto:'+contactEmail} style={{textDecoration:'underline'}}>email us directly</a>.</p>}
+      </form>
+    </section>
+  </main>
 }
 
 function DonatePage({ t }: { t: Copy }) {
@@ -384,7 +434,7 @@ function PageHero({ eyebrow, title, description, image, alt }: { eyebrow: string
 function InvolveCard({ href, number, title, description }: { href: string; number: string; title: string; description: string }) { return <Link href={href} className="involve-card"><span>{number}</span><h3>{title}</h3><p>{description}</p><ArrowUpRight aria-hidden="true" /></Link> }
 
 function Footer({ nav, t }: { nav: (typeof navTranslations)[Language]; t: Copy }) {
-  return <footer className="site-footer"><div className="page-width footer-main"><div className="footer-brand"><Link href="/" className="brand"><Image src="/agaseke-logo-source.png" alt="AGASEKE Community" width={62} height={62} /><span className="brand-caption"><strong>AGASEKE</strong><span>COMMUNITY</span></span></Link><p>Together We Heal, Grow and Belong.</p></div><div className="footer-links"><span className="eyebrow light"><Tr>EXPLORE</Tr></span>{links.slice(1).map(([href, key]) => <Link key={href} href={href}>{nav[key]}</Link>)}</div><div className="footer-links"><span className="eyebrow light"><Tr>CONNECT</Tr></span><Link href="/get-involved">{nav.involved}</Link><Link href="/contact">{t.contactUs}</Link><Link href="/donate">{nav.donate}</Link></div><div className="footer-address"><span className="eyebrow light">RWANDA</span><p>Burera Village, Ruhengeri Cell<br />Muhoza Sector, Musanze District<br />Northern Province</p><Link href="/about#registration"><Tr>Registration status</Tr><ArrowUpRight /></Link></div></div><div className="page-width footer-bottom"><span>© {new Date().getFullYear()} AGASEKE Community · Registration approval not confirmed.</span><span>Care · Dignity · Inclusion</span></div></footer>
+  return <footer className="site-footer"><div className="page-width footer-main"><div className="footer-brand"><Link href="/" className="brand"><Image src="/agaseke-logo-source.png" alt="AGASEKE Community" width={62} height={62} /><span className="brand-caption"><strong>AGASEKE</strong><span>COMMUNITY</span></span></Link><p>Together We Heal, Grow and Belong.</p></div><div className="footer-links"><span className="eyebrow light"><Tr>EXPLORE</Tr></span>{links.slice(1).map(([href, key]) => <Link key={href} href={href}>{nav[key]}</Link>)}</div><div className="footer-links"><span className="eyebrow light"><Tr>CONNECT</Tr></span><Link href="/get-involved">{nav.involved}</Link><Link href="/contact">{t.contactUs}</Link><Link href="/donate">{nav.donate}</Link><a href={'mailto:'+contactEmail} style={{overflowWrap:'anywhere'}}>{contactEmail}</a><a href={instagramURL} target="_blank" rel="noopener noreferrer">Instagram · @agasekecommunity</a></div><div className="footer-address"><span className="eyebrow light">RWANDA</span><p>Burera Village, Ruhengeri Cell<br />Muhoza Sector, Musanze District<br />Northern Province</p><Link href="/about#registration"><Tr>Registration status</Tr><ArrowUpRight /></Link></div></div><div className="page-width footer-bottom"><span>© {new Date().getFullYear()} AGASEKE Community · Registration approval not confirmed.</span><span>Care · Dignity · Inclusion</span></div></footer>
 }
 
 function NotFound() { return <main className="not-found page-width"><span className="eyebrow">404 — NOT FOUND</span><h1>This page isn’t woven into the site yet.</h1><Link href="/" className="button button-green">Return home<ArrowRight /></Link></main> }
