@@ -255,7 +255,7 @@ function LeadershipChart() {
     ['Nicole Mpabuka HUMURA','Director of Finance and Administration','/team-nicole-mpabuka-humura.webp'],
     ['Benoit Ndagijimana','Director of Mental Health Programmes'],
     ['Patrick Heri','Director of Creativity and Communication'],
-    ['Blaise Habineza','Director of Community Outreach and Engagement'],
+    ['Blaise HABINEZA','Director of Community Outreach and Engagement','/team-blaise-habineza.webp'],
     ['Alice Niyonsenga','Director of Fundraising and Partnership'],
     ['Frank Ngabo','Director of Information and Technology'],
   ]
