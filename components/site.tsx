@@ -46,7 +46,7 @@ export function Site() {
   const program = pathname.startsWith('/programs/') ? programs.find((item) => item.slug === programSlug) : undefined
 
   return (
-    <LanguageContext.Provider value={language}><div className="site" lang={language}><style>{` .site main h1,.site main h2{letter-spacing:-.045em} .site main h1 .ag-editorial-accent,.site main h2 .ag-editorial-accent,.site main .ag-about-intro h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:#e9c66d} .site main .page-hero h1 .ag-editorial-accent,.site main .intro-copy h2 .ag-editorial-accent,.site main .content-section h2 .ag-editorial-accent,.site main .section-heading-row h2 .ag-editorial-accent,.site main .contact-grid h2 .ag-editorial-accent,.site main .not-found h1 .ag-editorial-accent{color:#07543f} .site main h1{font-weight:650} `}</style>
+    <LanguageContext.Provider value={language}><div className="site" lang={language}><style>{` .site main h1,.site main h2{letter-spacing:-.045em} .site main h1 .ag-editorial-accent,.site main h2 .ag-editorial-accent,.site main .ag-about-intro h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:#07543f} .site main .home-hero h1 .ag-editorial-accent{color:#e9c66d} .site main .page-hero h1 .ag-editorial-accent,.site main .intro-copy h2 .ag-editorial-accent,.site main .content-section h2 .ag-editorial-accent,.site main .section-heading-row h2 .ag-editorial-accent,.site main .contact-grid h2 .ag-editorial-accent,.site main .not-found h1 .ag-editorial-accent{color:#07543f} .site main h1{font-weight:650} `}</style>
       <header className="site-header">
         <Link className="brand" href="/" aria-label="AGASEKE Community home">
           <Image src="/agaseke-logo-source.png" alt="AGASEKE Community — Together We Heal, Grow and Belong" width={68} height={68} priority />
@@ -143,7 +143,7 @@ function HomePage({ t, language }: { t: Copy; language: Language }) {
 function HomeImpact() {
   return <section className="ag-home-impact" aria-labelledby="ag-home-impact-title">
     <style>{`
-      .ag-home-impact{background:#f8f5ed;padding:clamp(46px,6vw,84px) 0;color:#202820}
+      .ag-home-impact{background:#fff;padding:clamp(46px,6vw,84px) 0;color:#202820}
       .ag-home-impact .ag-impact-intro{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2.4fr) minmax(120px,1fr);align-items:center;gap:24px;max-width:1100px;margin:0 auto 34px}
       .ag-home-impact .ag-impact-heading{text-align:center}
       .ag-home-impact .ag-impact-heading h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,5vw,66px);line-height:1.08;margin:0 0 14px;color:#07543f}
@@ -153,14 +153,14 @@ function HomeImpact() {
       .ag-home-impact .ag-impact-photo:last-child{width:min(100%,135px);border-radius:57% 43% 54% 46% / 43% 57% 43% 57%;background:#789c82;transform:rotate(8deg)}
       .ag-home-impact .ag-impact-photo img{inset:9px!important;width:calc(100% - 18px)!important;height:calc(100% - 18px)!important;border-radius:50%;object-fit:cover;transform:rotate(6deg)}
       .ag-home-impact .ag-impact-photo:last-child img{transform:rotate(-8deg)}
-      .ag-home-impact .ag-impact-panel{max-width:980px;margin:auto;background:#07543f;border-radius:26px;padding:clamp(24px,4vw,42px);display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(25px,4vw,52px);align-items:center;color:#fff}
-      .ag-home-impact .ag-impact-message h3{font-family:'Playfair Display',Georgia,serif;color:#fff;font-weight:500;font-size:clamp(26px,3vw,40px);line-height:1.16;margin:0 0 16px}
-      .ag-home-impact .ag-impact-message h3 em{font-weight:400;color:#e9c66d}
-      .ag-home-impact .ag-impact-message p{color:#e3eee7;font-size:15px;line-height:1.7;margin:0;max-width:440px}
+      .ag-home-impact .ag-impact-panel{max-width:980px;margin:auto;background:#fff;border:1px solid #dfe7e1;border-radius:26px;padding:clamp(24px,4vw,42px);display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(25px,4vw,52px);align-items:center;color:#202820}
+      .ag-home-impact .ag-impact-message h3{font-family:'Playfair Display',Georgia,serif;color:#07543f;font-weight:500;font-size:clamp(26px,3vw,40px);line-height:1.16;margin:0 0 16px}
+      .ag-home-impact .ag-impact-message h3 em{font-weight:400;color:#8a651b}
+      .ag-home-impact .ag-impact-message p{color:#526158;font-size:15px;line-height:1.7;margin:0;max-width:440px}
       .ag-home-impact .ag-impact-actions{width:100%;max-width:310px;justify-self:end;display:grid;gap:8px;padding:0;background:transparent}
-      .ag-home-impact .ag-impact-actions a{display:flex;justify-content:space-between;align-items:center;gap:14px;border:0;border-radius:7px;padding:10px 16px;min-height:44px;text-decoration:none;color:#fff;font-weight:650;font-size:14px;transition:background .18s,color .18s}
+      .ag-home-impact .ag-impact-actions a{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid #dfe7e1;border-radius:7px;padding:10px 16px;min-height:44px;text-decoration:none;color:#07543f;font-weight:650;font-size:14px;transition:background .18s,color .18s}
       .ag-home-impact .ag-impact-actions a:last-child{background:#e9c66d;color:#07543f;margin-top:4px;font-weight:750}
-      .ag-home-impact .ag-impact-actions a:hover{background:#ffffff16;color:white}.ag-home-impact .ag-impact-actions a:last-child:hover{background:#f4d78a;color:#07543f}
+      .ag-home-impact .ag-impact-actions a:hover{background:#eef5f0;color:#07543f}.ag-home-impact .ag-impact-actions a:last-child:hover{background:#f4d78a;color:#07543f}
       .ag-home-impact .ag-impact-actions a:focus-visible{outline:3px solid #bc9340;outline-offset:3px}
       .ag-home-impact .ag-impact-actions svg{width:17px;height:17px;flex:none}
       @media(max-width:700px){.ag-home-impact .ag-impact-intro{grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}.ag-home-impact .ag-impact-heading{grid-column:1/-1;grid-row:1}.ag-home-impact .ag-impact-photo,.ag-home-impact .ag-impact-photo:last-child{width:98px}.ag-home-impact .ag-impact-panel{grid-template-columns:1fr;gap:24px;border-radius:18px}.ag-home-impact .ag-impact-message{text-align:center}.ag-home-impact .ag-impact-message p{margin:auto}.ag-home-impact .ag-impact-actions{justify-self:center;max-width:340px}}
@@ -204,18 +204,18 @@ function AboutIntro() {
   return (
     <section className="ag-about-intro">
       <style>{`
-        .ag-about-intro{background:radial-gradient(ellipse at 80% 85%,#194c3e 0%,transparent 55%),linear-gradient(135deg,#081d17,#102b22 55%,#091b16);color:#fff;padding:clamp(64px,9vw,120px) 0 64px;text-align:center}
-        .ag-about-intro .ag-about-label{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff30;border-radius:999px;padding:7px 14px;font-size:12px;color:#e2eee8}
+        .ag-about-intro{background:#fff;color:#202820;padding:clamp(64px,9vw,120px) 0 64px;text-align:center}
+        .ag-about-intro .ag-about-label{display:inline-flex;align-items:center;gap:8px;border:1px solid #dfe7e1;border-radius:999px;padding:7px 14px;font-size:12px;color:#07543f}
         .ag-about-label i{width:7px;height:7px;background:#e9c66d;border-radius:50%}
-        .ag-about-intro h1{font-family:inherit;font-size:clamp(36px,6vw,76px);font-weight:500;letter-spacing:-.045em;line-height:1.1;color:white;margin:28px 0}
-        .ag-about-intro h1 em{font-family:Georgia,serif;font-weight:400;color:#d5dfd6}
-        .ag-about-intro .ag-about-copy{max-width:940px;margin:0 auto;color:#eef4ef;font-size:clamp(19px,2.8vw,32px);line-height:1.5;letter-spacing:-.025em}
-        .ag-about-word{color:#eef4ef;transition:opacity .24s ease;}
+        .ag-about-intro h1{font-family:inherit;font-size:clamp(36px,6vw,76px);font-weight:500;letter-spacing:-.045em;line-height:1.1;color:#202820;margin:28px 0}
+        .ag-about-intro h1 em{font-family:Georgia,serif;font-weight:400;color:#07543f}
+        .ag-about-intro .ag-about-copy{max-width:940px;margin:0 auto;color:#33483d;font-size:clamp(19px,2.8vw,32px);line-height:1.5;letter-spacing:-.025em}
+        .ag-about-word{color:#33483d;transition:opacity .24s ease;}
         @media(prefers-reduced-motion:reduce),(hover:none){.ag-about-word{opacity:1!important;transition:none}}
         .ag-about-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:64px}
-        .ag-about-photo{position:relative;aspect-ratio:4/3;border:1px solid #ffffff30;border-radius:24px;overflow:hidden;background:#ffffff12}
+        .ag-about-photo{position:relative;aspect-ratio:4/3;border:1px solid #dfe7e1;border-radius:24px;overflow:hidden;background:#f5f7f5}
         .ag-about-photo img{object-fit:cover}
-        .ag-about-intro .ag-about-caption{font-size:12px;color:#c3d5ca;margin-top:14px}
+        .ag-about-intro .ag-about-caption{font-size:12px;color:#526158;margin-top:14px}
         @supports(animation-timeline:view()){ @media(prefers-reduced-motion:no-preference){.ag-about-photo{animation:ag-about-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}}
         @keyframes ag-about-reveal{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
         @media(max-width:600px){.ag-about-photos{grid-template-columns:1fr;gap:12px;margin-top:36px}.ag-about-photo{aspect-ratio:16/9}}
@@ -232,7 +232,7 @@ function AboutIntro() {
 }
 
 function AboutPage({ t, language }: { t: Copy; language: Language }) {
-  return <main className="ag-about-full"><style>{` .ag-about-full,.ag-about-full .ag-about-intro,.ag-about-full .vision-section,.ag-about-full .governance-band,.ag-about-full .proposed-note,.ag-about-full .content-section{background:#0b211a;color:#eef4ef} .ag-about-full h1,.ag-about-full h2,.ag-about-full h3{color:#f4f7f4} .ag-about-full p,.ag-about-full .section-intro{color:#a5b9ae!important;opacity:1!important;transition:color .3s ease} .ag-about-full p:not(.ag-about-copy):hover,.ag-about-full .section-intro:hover{color:#fff!important} @media(hover:none),(prefers-reduced-motion:reduce){.ag-about-full p,.ag-about-full .section-intro{color:#eef4ef!important;transition:none}} .site .ag-about-full h2 .ag-editorial-accent,.ag-about-full .eyebrow,.ag-about-full .value-item span{color:#e9c66d} .ag-about-full .value-item{background:#142e25;border-color:#ffffff20} .ag-about-full .proposed-note,.ag-about-full .content-section,.ag-about-full .governance-band{border-color:#ffffff18} .ag-about-full .leadership-section{background:#0b211a}.ag-about-full .leadership-person{background:#142e25;border-color:#ffffff20}.ag-about-full .leadership-person h3{color:#fff}.ag-about-full .status-tag{background:#142e25;color:#e9c66d;border-color:#ffffff25} `}</style>
+  return <main className="ag-about-full">
     <AboutIntro />
 
 
@@ -256,13 +256,13 @@ function LeadershipChart() {
   ]
   return <section className="leadership-section" aria-labelledby="leadership-title">
     <style>{`
-      .leadership-section{background:#f8f5ed;padding:clamp(48px,7vw,96px) 0;color:#202820}
+      .leadership-section{background:#fff;padding:clamp(48px,7vw,96px) 0;color:#202820}
       .leadership-heading{text-align:center;margin:0 auto 36px;max-width:680px}
       .leadership-heading h2{font-size:clamp(30px,4vw,48px);line-height:1.15;margin:0 0 12px}
       .leadership-heading p{font-size:15px;color:#526158}
-      .leadership-founder{max-width:420px;margin:auto;background:#07543f;color:white;text-align:center;padding:32px 24px;border-radius:18px}
-      .leadership-founder h3{color:white;font-family:inherit;font-size:23px;margin:12px 0 8px}
-      .leadership-founder p{color:#f2d58a;font-size:14px;margin:0}
+      .leadership-founder{max-width:420px;margin:auto;background:#fff;border:1px solid #dfe7e1;color:#202820;text-align:center;padding:32px 24px;border-radius:18px}
+      .leadership-founder h3{color:#07543f;font-family:inherit;font-size:23px;margin:12px 0 8px}
+      .leadership-founder p{color:#526158;font-size:14px;margin:0}
       .leadership-monogram{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#e8d4a0;color:#07543f;font-size:19px;font-weight:700;margin:auto}
       .leadership-connector{height:36px;width:1px;background:#a8b9ad;margin:auto}
       .leadership-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid #a8b9ad;padding-top:24px}
@@ -285,31 +285,31 @@ function LeadershipChart() {
 function ProgramsPage({ t }: { t: Copy }) {
   return <main className="ag-program-timeline">
     <style>{`
-      .ag-program-timeline{background:#0b211a;color:#eef4ef;padding:80px 0}
+      .ag-program-timeline{background:#fff;color:#202820;padding:80px 0}
       .ag-program-timeline .ag-program-head{text-align:center;max-width:940px;margin:0 auto 90px}
-      .ag-program-head .ag-program-label{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff26;border-radius:999px;padding:7px 15px;font-size:12px;color:#d5e3da}
+      .ag-program-head .ag-program-label{display:inline-flex;align-items:center;gap:8px;border:1px solid #dfe7e1;border-radius:999px;padding:7px 15px;font-size:12px;color:#07543f}
       .ag-program-label:before{content:'';width:7px;height:7px;background:#e9c66d;border-radius:50%}
-      .ag-program-timeline .ag-program-head h1{font-family:inherit;font-size:clamp(38px,6vw,80px);line-height:1.08;letter-spacing:-.045em;color:#f4f7f4;font-weight:650;margin:30px 0}
-      .ag-program-head h1 em{font-family:Georgia,serif;color:#e9c66d;font-weight:400}
-      .ag-program-head p{max-width:660px;margin:auto;color:#b7c9bf;font-size:17px;line-height:1.65}
+      .ag-program-timeline .ag-program-head h1{font-family:inherit;font-size:clamp(38px,6vw,80px);line-height:1.08;letter-spacing:-.045em;color:#202820;font-weight:650;margin:30px 0}
+      .ag-program-head h1 em{font-family:Georgia,serif;color:#07543f;font-weight:400}
+      .ag-program-head p{max-width:660px;margin:auto;color:#526158;font-size:17px;line-height:1.65}
       .ag-program-track{position:relative;max-width:1080px;margin:auto;display:grid;gap:54px}
-      .ag-program-track:before,.ag-program-track:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:#ffffff20;transform:translateX(-50%)}
+      .ag-program-track:before,.ag-program-track:after{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:#dfe7e1;transform:translateX(-50%)}
       .ag-program-track:after{background:#e9c66d;transform:translateX(-50%) scaleY(1);transform-origin:top}
-      .ag-program-step{position:relative;width:calc(50% - 30px);border:1px solid #ffffff19;border-radius:24px;background:#142e25;padding:30px;z-index:1}
+      .ag-program-step{position:relative;width:calc(50% - 30px);border:1px solid #dfe7e1;border-radius:24px;background:#fff;padding:30px;z-index:1}
       .ag-program-step:nth-child(even){justify-self:end}
       .ag-program-step:after{content:'';position:absolute;right:-38px;top:32px;width:16px;height:16px;border-radius:50%;background:#e9c66d;box-shadow:0 0 18px #e9c66d55}
       .ag-program-step:nth-child(even):after{right:auto;left:-38px}
-      .ag-program-number{display:inline-grid;place-items:center;background:#e9c66d16;color:#e9c66d;border-radius:10px;width:42px;height:42px;font-size:15px;font-weight:600;margin-bottom:18px}
-      .ag-program-timeline .ag-program-step h2{font-family:inherit;font-size:24px;line-height:1.25;color:#fff;margin:0 0 14px}
-      .ag-program-step p,.ag-program-step li{color:#c0d0c7;font-size:15px;line-height:1.65}
+      .ag-program-number{display:inline-grid;place-items:center;background:#f7eed7;color:#7b5915;border-radius:10px;width:42px;height:42px;font-size:15px;font-weight:600;margin-bottom:18px}
+      .ag-program-timeline .ag-program-step h2{font-family:inherit;font-size:24px;line-height:1.25;color:#07543f;margin:0 0 14px}
+      .ag-program-step p,.ag-program-step li{color:#526158;font-size:15px;line-height:1.65}
       .ag-program-step details{margin-top:18px}
-      .ag-program-step summary{cursor:pointer;color:#e9c66d;font-size:14px;font-weight:600}
-      .ag-program-step h3{font-family:inherit;color:#fff;font-size:15px;margin:18px 0 8px}
+      .ag-program-step summary{cursor:pointer;color:#07543f;font-size:14px;font-weight:600}
+      .ag-program-step h3{font-family:inherit;color:#202820;font-size:15px;margin:18px 0 8px}
       .ag-program-step ul{list-style:disc;padding-left:20px}
       .ag-program-step li{margin-bottom:5px}
-      .ag-program-timeline .ag-program-end{max-width:1000px;margin:80px auto 0;text-align:center;border-radius:24px;background:#142e25;padding:48px 24px}
-      .ag-program-end h2{font-family:inherit;color:white;font-size:clamp(28px,4vw,48px);margin-bottom:14px}
-      .ag-program-end p{color:#c0d0c7;max-width:650px;margin:0 auto 24px}
+      .ag-program-timeline .ag-program-end{max-width:1000px;margin:80px auto 0;text-align:center;border:1px solid #dfe7e1;border-radius:24px;background:#fff;padding:48px 24px}
+      .ag-program-end h2{font-family:inherit;color:#202820;font-size:clamp(28px,4vw,48px);margin-bottom:14px}
+      .ag-program-end p{color:#526158;max-width:650px;margin:0 auto 24px}
       @supports(animation-timeline:view()){ @media(prefers-reduced-motion:no-preference){.ag-program-track:after{animation:ag-track-fill linear both;animation-timeline:view();animation-range:entry 0% exit 100%}.ag-program-step{animation:ag-step-in linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}}
       @keyframes ag-track-fill{from{transform:translateX(-50%) scaleY(0)}to{transform:translateX(-50%) scaleY(1)}}
       @keyframes ag-step-in{from{opacity:.35;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
@@ -377,25 +377,25 @@ function GalleryPage() {
   useEffect(()=>{if(active===null)return;const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')setActive(null);if(e.key==='ArrowRight')setActive(i=>i===null?null:(i+1)%photos.length);if(e.key==='ArrowLeft')setActive(i=>i===null?null:(i+photos.length-1)%photos.length)};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[active,photos.length])
   return <main className="ag-gallery">
     <style>{`
-      .ag-gallery{background:#0b211a;color:white;padding:64px 0 88px}
-      .ag-gallery h1,.ag-gallery h2{font-family:inherit;color:white}
+      .ag-gallery{background:#fff;color:#202820;padding:64px 0 88px}
+      .ag-gallery h1,.ag-gallery h2{font-family:inherit;color:#202820}.ag-gallery .ag-lightbox h2{color:white}
       .ag-gallery-heading{max-width:620px;margin-bottom:56px}
       .ag-gallery-heading h1{font-size:clamp(36px,5vw,64px);line-height:1.1;margin:0 0 14px;font-weight:650}
-      .ag-gallery-heading p{color:#e2eee8;font-size:15px;line-height:1.7}
+      .ag-gallery-heading p{color:#526158;font-size:15px;line-height:1.7}
       .ag-gallery-feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;margin-bottom:64px}
       .ag-gallery-feature figure{margin:0;min-width:0}
       .ag-gallery-feature .ag-gallery-real-photo{position:relative;display:block;width:100%;aspect-ratio:4/3;border:0;border-radius:20px;overflow:hidden;cursor:zoom-in;background:#164d40}
       .ag-gallery-real-photo img{object-fit:contain}
       .ag-gallery-feature video{display:block;width:100%;aspect-ratio:4/3;border-radius:20px;background:#071d17;object-fit:contain}
       .ag-gallery-feature figcaption{padding:20px 0 0}
-      .ag-gallery .ag-gallery-finding{font-family:inherit;color:#f7f5ed;font-size:clamp(19px,2vw,24px);line-height:1.35;font-weight:600;text-align:left;margin:0 0 9px;letter-spacing:normal}
-      .ag-gallery-finding-copy{color:#dce8e0;font-size:15px;line-height:1.75;margin:0;max-width:64ch}
-      .ag-gallery-feature figcaption small{display:block;color:#c3d5ca;font-size:13px;font-weight:400;margin-top:10px}
+      .ag-gallery .ag-gallery-finding{font-family:inherit;color:#07543f;font-size:clamp(19px,2vw,24px);line-height:1.35;font-weight:600;text-align:left;margin:0 0 9px;letter-spacing:normal}
+      .ag-gallery-finding-copy{color:#526158;font-size:15px;line-height:1.75;margin:0;max-width:64ch}
+      .ag-gallery-feature figcaption small{display:block;color:#526158;font-size:13px;font-weight:400;margin-top:10px}
       .ag-gallery-finding-block{padding:22px 0 0}
       .ag-gallery-feature button:focus-visible,.ag-gallery-feature video:focus-visible{outline:2px solid #e9c66d;outline-offset:5px}
       .ag-gallery-themes{margin-bottom:24px}
       .ag-gallery-themes h2{font-size:26px;margin:0 0 8px}
-      .ag-gallery-themes p{color:#c3d5ca;font-size:14px;margin:0}
+      .ag-gallery-themes p{color:#526158;font-size:14px;margin:0}
       @media(max-width:700px){.ag-gallery-feature{grid-template-columns:1fr;gap:28px;margin-bottom:44px}.ag-gallery-feature video{aspect-ratio:16/9}}
       .ag-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 7%;align-items:start}
       .ag-gallery-item:nth-child(even){margin-top:76px}
@@ -405,8 +405,8 @@ function GalleryPage() {
       .ag-gallery-item .ag-gallery-photo.ag-gallery-group-photo{aspect-ratio:4/3}
       .ag-gallery-group-photo img{object-fit:contain}
       .ag-gallery-photo:hover img{transform:scale(1.035)}
-      .ag-gallery-view{display:inline-block;margin:12px 0 0;padding:0;background:none;border:0;color:#f2cf77;text-decoration:underline;text-underline-offset:5px;cursor:pointer;font-size:13px}
-      .ag-gallery-note{color:#d7e6dd;font-size:13px;margin-top:48px}
+      .ag-gallery-view{display:inline-block;margin:12px 0 0;padding:0;background:none;border:0;color:#07543f;text-decoration:underline;text-underline-offset:5px;cursor:pointer;font-size:13px}
+      .ag-gallery-note{color:#526158;font-size:13px;margin-top:48px}
       .ag-lightbox{position:fixed;inset:0;z-index:9999;background:#071d17f5;display:flex;align-items:center;justify-content:center;padding:50px 20px}
       .ag-lightbox-inner{width:min(90vw,1000px);text-align:center}
       .ag-lightbox-image{position:relative;height:min(70vh,700px)}
@@ -570,7 +570,7 @@ function PageHero({ eyebrow, title, description, image, alt }: { eyebrow: string
 function InvolveCard({ href, number, title, description }: { href: string; number: string; title: string; description: string }) { return <Link href={href} className="involve-card"><span>{number}</span><h3>{title}</h3><p>{description}</p><ArrowUpRight aria-hidden="true" /></Link> }
 
 function Footer({ nav, t }: { nav: (typeof navTranslations)[Language]; t: Copy }) {
-  return <footer className="site-footer"><div className="page-width footer-main"><div className="footer-brand"><Link href="/" className="brand"><Image src="/agaseke-logo-source.png" alt="AGASEKE Community" width={62} height={62} /><span className="brand-caption"><strong>AGASEKE</strong><span>COMMUNITY</span></span></Link><p>Together We Heal, Grow and Belong.</p></div><div className="footer-links"><span className="eyebrow light"><Tr>EXPLORE</Tr></span>{links.slice(1).map(([href, key]) => <Link key={href} href={href}>{nav[key]}</Link>)}</div><div className="footer-links"><span className="eyebrow light"><Tr>CONNECT</Tr></span><a href="/get-involved#ways-to-help">{nav.involved}</a><Link href="/contact">{t.contactUs}</Link><Link href="/donate">{nav.donate}</Link><a href={'mailto:'+contactEmail} style={{display:'flex',alignItems:'center',gap:9,overflowWrap:'anywhere',maxWidth:'100%'}}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e9c66d" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0}}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>{contactEmail}</span></a><a href={instagramURL} target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',gap:9,maxWidth:'100%'}} aria-label="Instagram: @agasekecommunity"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e9c66d" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0}}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#e9c66d" stroke="none"/></svg><span>@agasekecommunity</span></a></div><div className="footer-address"><span className="eyebrow light">RWANDA</span><p>Burera Village, Ruhengeri Cell<br />Muhoza Sector, Musanze District<br />Northern Province</p><Link href="/about#registration"><Tr>Registration status</Tr><ArrowUpRight /></Link></div></div><div className="page-width footer-bottom"><span>© {new Date().getFullYear()} AGASEKE Community · Registration approval not confirmed.</span><span>Care · Dignity · Inclusion</span></div></footer>
+  return <footer className="site-footer"><div className="page-width footer-main"><div className="footer-brand"><Link href="/" className="brand"><Image src="/agaseke-logo-source.png" alt="AGASEKE Community" width={62} height={62} /><span className="brand-caption"><strong>AGASEKE</strong><span>COMMUNITY</span></span></Link><p>Together We Heal, Grow and Belong.</p></div><div className="footer-links"><span className="eyebrow light"><Tr>EXPLORE</Tr></span>{links.slice(1).map(([href, key]) => <Link key={href} href={href}>{nav[key]}</Link>)}</div><div className="footer-links"><span className="eyebrow light"><Tr>CONNECT</Tr></span><a href="/get-involved#ways-to-help">{nav.involved}</a><Link href="/contact">{t.contactUs}</Link><Link href="/donate">{nav.donate}</Link><a href={'mailto:'+contactEmail} style={{display:'flex',alignItems:'center',gap:9,overflowWrap:'anywhere',maxWidth:'100%'}}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#07543f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0}}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>{contactEmail}</span></a><a href={instagramURL} target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',gap:9,maxWidth:'100%'}} aria-label="Instagram: @agasekecommunity"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#07543f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{flexShrink:0}}><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#07543f" stroke="none"/></svg><span>@agasekecommunity</span></a></div><div className="footer-address"><span className="eyebrow light">RWANDA</span><p>Burera Village, Ruhengeri Cell<br />Muhoza Sector, Musanze District<br />Northern Province</p><Link href="/about#registration"><Tr>Registration status</Tr><ArrowUpRight /></Link></div></div><div className="page-width footer-bottom"><span>© {new Date().getFullYear()} AGASEKE Community · Registration approval not confirmed.</span><span>Care · Dignity · Inclusion</span></div></footer>
 }
 
 function NotFound() { return <main className="not-found page-width"><span className="eyebrow">404 — NOT FOUND</span><h1>This page isn’t woven into the site yet.</h1><Link href="/" className="button button-green">Return home<ArrowRight /></Link></main> }
