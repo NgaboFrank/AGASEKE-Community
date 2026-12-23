@@ -256,7 +256,7 @@ function LeadershipChart() {
     ['Benoit Ndagijimana','Director of Mental Health Programmes'],
     ['Patrick Heri','Director of Creativity and Communication'],
     ['Blaise HABINEZA','Director of Community Outreach and Engagement','/team-blaise-habineza.webp'],
-    ['Alice Niyonsenga','Director of Fundraising and Partnership'],
+    ['Alice NIYONSENGA','Director of Fundraising and Partnership','/team-alice-niyonsenga.webp'],
     ['Frank Ngabo','Director of Information and Technology'],
   ]
   const initials = (name: string) => name.replace(/^(?:Dr\.?|Fr\.?)\s+/,'').split(' ').slice(0,2).map(s=>s[0]).join('')
