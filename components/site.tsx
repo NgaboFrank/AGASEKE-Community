@@ -199,7 +199,7 @@ function ProgramCard({ program, index, readMore }: { program: Program; index: nu
   return <Link href={`/programs/${program.slug}`} className="program-card"><div className="program-card-image"><Image src={program.image} alt={program.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" className="cover-image" /><span className="program-index">0{index + 1}</span></div><div className="program-card-copy"><h3>{program.title}</h3><p>{program.summary}</p><span className="text-link">{readMore}<ArrowRight aria-hidden="true" /></span></div></Link>
 }
 
-function AboutIntro() {
+function AboutIntro({ showPhotos = true }: { showPhotos?: boolean }) {
   const [progress, setProgress] = useState(0)
   return (
     <section className="ag-about-intro">
@@ -224,7 +224,7 @@ function AboutIntro() {
         <span className="ag-about-label"><i aria-hidden="true"/>Who we are</span>
         <h1>About <em>Agaseke Community</em></h1>
         <p className="ag-about-copy" onPointerLeave={()=>setProgress(0)}>{organization.about.split(' ').map((word,index,words)=><span key={index} className="ag-about-word" onPointerEnter={()=>setProgress(index+1)} style={{opacity:Math.max(.75,Math.min(1,(progress-index)*.25+.75))}}>{word}{index<words.length-1?' ':''}</span>)}</p>
-        <div className="ag-about-photos">{[{src:'/community-team-moment.webp',alt:'AGASEKE Community members gathering outdoors'},{src:'/community-gathering-real.webp',alt:'AGASEKE Community group photograph'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>
+        {showPhotos && <div className="ag-about-photos">{[{src:'/community-team-moment.webp',alt:'AGASEKE Community members gathering outdoors'},{src:'/community-gathering-real.webp',alt:'AGASEKE Community group photograph'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>}
         
       </div>
     </section>
@@ -233,7 +233,7 @@ function AboutIntro() {
 
 function AboutPage({ t, language }: { t: Copy; language: Language }) {
   return <main className="ag-about-full">
-    <AboutIntro />
+    <AboutIntro showPhotos={false} />
 
 
     <section className="vision-section"><div className="page-width vision-grid"><div><span className="eyebrow light"><Tr>OUR VISION</Tr></span><h2>{organization.vision}</h2></div><div><span className="eyebrow light"><Tr>OUR MISSION</Tr></span><p>{organization.mission}</p></div></div></section>
