@@ -248,8 +248,8 @@ function AboutPage({ t, language }: { t: Copy; language: Language }) {
 function LeadershipChart() {
   const directors = [
     ['Alice Niyonsenga','Director of Finance and Administration'],
-    ['Dr. Benoit Ndagijimana','Director of Mental Health Programmes'],
-    ['Dr. Gilbert Musabyimana','Director of Monitoring, Evaluation and Learning'],
+    ['Dr. Benoit Ndagijimana','Director of Mental Health Programs'],
+    ['Dr. Gilbert Musabyimana','Director of Creativity and Communication'],
     ['Dr. Blaise Habineza Remera','Director of Community Outreach and Engagement'],
     ['Pacifique Nshimiyumukiza','Director of Fundraising and Partnerships'],
     ['Frank NGABO','Director of Information Technology'],
@@ -275,7 +275,7 @@ function LeadershipChart() {
       @media(max-width:480px){.leadership-grid{grid-template-columns:1fr}}
     `}</style>
     <div className="page-width"><div className="leadership-heading"><h2 id="leadership-title">Leadership &amp; Management</h2><p>Proposed executive management structure</p></div>
-    <div className="leadership-founder"><span className="leadership-monogram" aria-hidden="true">BH</span><h3>Dr. Bernard Habineza Iradukunda</h3><p>Director General and Founder</p></div>
+    <div className="leadership-founder"><span className="leadership-monogram" aria-hidden="true">BH</span><h3>Dr. Bernard Habineza Iradukunda</h3><p>Director General</p></div>
     <div className="leadership-connector" aria-hidden="true"/>
     <div className="leadership-grid">{directors.map(([name,role])=><article className="leadership-person" key={name}><span className="leadership-monogram" aria-hidden="true">{name.replace(/^Dr\. /,'').split(' ').slice(0,2).map(s=>s[0]).join('')}</span><h3>{name}</h3><p>{role}</p></article>)}</div>
     <p className="leadership-note">All departmental directors report to the Director General.</p></div>
