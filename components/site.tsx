@@ -268,7 +268,7 @@ function LeadershipChart() {
   const directors: Array<[string, string, string?]> = [
     ['Nicole Mpabuka HUMURA','Director of Finance and Administration','/team-nicole-mpabuka-humura.webp'],
     ['Benoit Ndagijimana','Director of Mental Health Programmes'],
-    ['Patrick Heri','Director of Creativity and Communication'],
+    ['Patrick Heri','Director of Creativity and Communication','/team-patrick-heri.webp'],
     ['Blaise HABINEZA','Director of Community Outreach and Engagement','/team-blaise-habineza.webp'],
     ['Alice NIYONSENGA','Director of Fundraising and Partnership','/team-alice-niyonsenga.webp'],
     ['Frank Ngabo','Director of Information and Technology','/team-frank-ngabo.webp'],
