@@ -38,6 +38,17 @@ export function Site() {
   // English only for now.
   useEffect(() => { document.documentElement.lang = language }, [language])
   useEffect(() => { setMenuOpen(false); setFormMessage('') }, [pathname])
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        document.getElementById('mobile-menu-toggle')?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
 
 
 
@@ -48,15 +59,18 @@ export function Site() {
   return (
     <LanguageContext.Provider value={language}><div className="site" lang={language}><style>{` .site main h1,.site main h2{letter-spacing:-.045em} .site main h1 .ag-editorial-accent,.site main h2 .ag-editorial-accent,.site main .ag-about-intro h1 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:#07543f} .site main .home-hero h1 .ag-editorial-accent{color:#e9c66d} .site main .page-hero h1 .ag-editorial-accent,.site main .intro-copy h2 .ag-editorial-accent,.site main .content-section h2 .ag-editorial-accent,.site main .section-heading-row h2 .ag-editorial-accent,.site main .contact-grid h2 .ag-editorial-accent,.site main .not-found h1 .ag-editorial-accent{color:#07543f} .site main h1{font-weight:650} `}</style>
       <header className="site-header">
-        <Link className="brand" href="/" aria-label="AGASEKE Community home">
+        <Link className="brand" href="/" aria-label="AGASEKE Community home" onClick={() => setMenuOpen(false)}>
           <Image src="/agaseke-logo-source.png" alt="AGASEKE Community — Together We Heal, Grow and Belong" width={68} height={68} priority />
           <span className="brand-caption"><strong>AGASEKE</strong><span>COMMUNITY</span></span>
         </Link>
-        <button className="mobile-menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-        <nav className={menuOpen ? 'primary-nav is-open' : 'primary-nav'} aria-label="Main navigation">
-          {links.map(([href, key]) => <Link key={href} href={href} className={pathname === href || (href === '/programs' && pathname.startsWith('/programs')) ? 'nav-link active' : 'nav-link'}>{key === 'programs' ? (language === 'fr' ? 'Nos actions' : language === 'rw' ? 'Ibikorwa byacu' : 'Program') : nav[key]}</Link>)}
+        <div className="mobile-header-actions">
+          <Link href="/donate" className="mobile-header-donate button button-gold" onClick={() => setMenuOpen(false)}>{nav.donate}<ArrowUpRight aria-hidden="true" /></Link>
+          <button id="mobile-menu-toggle" type="button" className="mobile-menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(open => !open)}>{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
+        </div>
+        <nav id="main-navigation" className={menuOpen ? 'primary-nav is-open' : 'primary-nav'} aria-label="Main navigation">
+          {links.map(([href, key]) => <Link key={href} href={href} onClick={() => setMenuOpen(false)} aria-current={pathname === href ? 'page' : undefined} className={pathname === href || (href === '/programs' && pathname.startsWith('/programs')) ? 'nav-link active' : 'nav-link'}>{key === 'programs' ? (language === 'fr' ? 'Nos actions' : language === 'rw' ? 'Ibikorwa byacu' : 'Program') : nav[key]}</Link>)}
           
-          <Link href="/donate" className="button button-small button-gold">{nav.donate}<ArrowUpRight aria-hidden="true" /></Link>
+          <Link href="/donate" className="button button-small button-gold" onClick={() => setMenuOpen(false)}>{nav.donate}<ArrowUpRight aria-hidden="true" /></Link>
         </nav>
       </header>
 
@@ -224,7 +238,7 @@ function AboutIntro({ showPhotos = true }: { showPhotos?: boolean }) {
         <span className="ag-about-label"><i aria-hidden="true"/>Who we are</span>
         <h1>About <em>Agaseke Community</em></h1>
         <p className="ag-about-copy" onPointerLeave={()=>setProgress(0)}>{organization.about.split(' ').map((word,index,words)=><span key={index} className="ag-about-word" onPointerEnter={()=>setProgress(index+1)} style={{opacity:Math.max(.75,Math.min(1,(progress-index)*.25+.75))}}>{word}{index<words.length-1?' ':''}</span>)}</p>
-        {showPhotos && <div className="ag-about-photos">{[{src:'/community-team-moment.webp',alt:'AGASEKE Community members gathering outdoors'},{src:'/community-gathering-real.webp',alt:'AGASEKE Community group photograph'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>}
+        {showPhotos && <div className="ag-about-photos" role="region" aria-label="Community photographs" tabIndex={0}>{[{src:'/community-team-moment.webp',alt:'AGASEKE Community members gathering outdoors'},{src:'/community-gathering-real.webp',alt:'AGASEKE Community group photograph'},{src:'/community-support.png',alt:'Community support illustration'}].map(photo=><div className="ag-about-photo" key={photo.src}><Image src={photo.src} alt={photo.alt} fill sizes="(max-width:600px) 90vw, 33vw"/></div>)}</div>}
         
       </div>
     </section>
@@ -262,7 +276,7 @@ function LeadershipChart() {
   const initials = (name: string) => name.replace(/^(?:Dr\.?|Fr\.?)\s+/,'').split(' ').slice(0,2).map(s=>s[0]).join('')
   const directorGeneral: [string, string, string?] = ['Bernard Iradukunda Habineza','Director General','/team-bernard-iradukunda-habineza.webp']
   const renderPerson = ([name,role,photo]: [string,string,string?]) => <article className="leadership-person" key={name}>
-    <div className="leadership-photo-frame">{photo?<Image src={photo} alt="" fill sizes="(max-width:520px) 85vw, (max-width:760px) 42vw, 310px" className="leadership-portrait"/>:<span className="leadership-monogram" aria-hidden="true">{initials(name)}</span>}</div>
+    <div className="leadership-photo-frame">{photo?<Image src={photo} alt="" fill sizes="(max-width:700px) 48vw, (max-width:760px) 42vw, 310px" className="leadership-portrait"/>:<span className="leadership-monogram" aria-hidden="true">{initials(name)}</span>}</div>
     <div className="leadership-person-copy"><h3>{name}</h3><p>{role}</p></div>
   </article>
   return <section className="leadership-section" aria-labelledby="leadership-title">
@@ -556,7 +570,7 @@ function DonatePage({ t }: { t: Copy }) {
   const [notice, setNotice] = useState(false)
   const valid = Number(amount === 'other' ? custom : amount) > 0
   const choice = (label: string, selected: boolean, action: () => void) => <button type="button" aria-pressed={selected} onClick={() => { action(); setNotice(false) }} style={{flex:1, minHeight:45, border:'1px solid #17483b', borderRadius:4, background:selected?'#e2eee8':'#fff', color:'#173b31', fontWeight:600, cursor:'pointer'}}>{label}</button>
-  return <main style={{background:'transparent',color:'#202820',padding:'56px 20px 72px'}}>
+  return <main className="ag-donate-page" style={{background:'transparent',color:'#202820',padding:'56px 20px 72px'}}>
     <div style={{maxWidth:380,margin:'0 auto',fontFamily:'inherit'}}>
       <h1 style={{fontFamily:'inherit',fontSize:26,lineHeight:1.25,fontWeight:700,margin:'0 0 14px'}}>Support <em className="ag-editorial-accent" style={{color:"#07543f"}}>AGASEKE Community</em></h1>
       <p style={{fontSize:15,lineHeight:1.65,margin:'0 0 16px'}}>Your support can help address barriers to mental healthcare, transport, family support, education and sustainable livelihoods.</p>

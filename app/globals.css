@@ -500,3 +500,181 @@ h2 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.12; }
 @media (prefers-reduced-motion: reduce) {
   .site::before { animation: none; transform: rotate(-26deg) scale(1.05); will-change: auto; }
 }
+
+
+/* Mobile-first refinements. Desktop layout and the AGASEKE palette stay intact. */
+.mobile-header-actions { display: none; }
+@media (max-width: 940px) {
+  .site .site-header { height: 70px; gap: 10px; padding-inline: max(16px, env(safe-area-inset-left)); }
+  .site .mobile-header-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+  .site .mobile-header-donate { min-height: 44px; border-radius: 8px; padding: 0 12px; gap: 6px; font-size: 12px; }
+  .site .mobile-header-donate svg { width: 14px; height: 14px; flex: none; }
+  .site .mobile-menu-toggle { width: 44px; height: 44px; border-radius: 8px; }
+  .site .mobile-menu-toggle svg { width: 22px; height: 22px; }
+  .site .primary-nav { top: 70px; max-height: calc(100dvh - 70px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px max(18px, env(safe-area-inset-bottom)); gap: 4px; }
+  .site .primary-nav .nav-link { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+  .site .primary-nav .nav-link.active { background: #eaf2ed; color: #07543f; font-weight: 700; }
+  .site .primary-nav .button { align-self: stretch; border-radius: 8px; min-height: 48px; font-size: 14px; margin-top: 4px; }
+}
+@media (max-width: 700px) {
+  html { scroll-padding-top: 86px; }
+  body { font-size: 15px; line-height: 1.65; }
+  .site .page-width { width: calc(100% - 32px); }
+  .site .brand { gap: 5px; }
+  .site .site-header .brand img { width: 46px; height: 46px; }
+  .site .site-header .brand-caption strong { font-size: 13px; }
+  .site .site-header .brand-caption span { font-size: 8px; }
+  .site .section-space { padding-block: 46px; }
+  .site main .button { min-height: 48px; padding-inline: 14px; font-size: 13px; border-radius: 7px; }
+  .site main .button svg { flex: none; }
+  .site .text-link { min-height: 44px; padding-block: 9px; font-size: 13px; }
+  .site main h2 { font-size: clamp(28px, 7.6vw, 36px); line-height: 1.18; }
+  .site .section-heading-row { flex-direction: column; align-items: flex-start; gap: 8px; margin: 0 0 24px; }
+  .site .section-heading-row h2 { margin: 10px 0 8px; }
+  .site .section-intro { font-size: 14px; line-height: 1.65; }
+
+  /* Show the complete community photo, with readable copy below it. */
+  .site .home-hero { display: block; height: auto; min-height: 0; padding: 0; background: var(--deep); }
+  .site .home-hero .hero-photo { position: relative !important; inset: auto !important; display: block; width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; object-fit: cover; z-index: 0; }
+  .site .home-hero .hero-wash { display: none; }
+  .site .hero-content { padding: 25px 0 30px; }
+  .site .hero-content .eyebrow { font-size: 10px; }
+  .site .hero-content h1 { font-size: clamp(32px, 8.2vw, 42px); line-height: 1.13; margin: 10px 0 12px; }
+  .site .hero-content > p { font-size: 14px; line-height: 1.7; margin: 0; }
+  .site .home-hero .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
+  .site .home-hero .hero-actions .button { text-align: center; font-size: 12px; line-height: 1.35; min-width: 0; padding: 10px 8px; gap: 5px; }
+
+  /* The homepage photos become a touch-friendly, native swipe gallery. */
+  .site .ag-about-intro { padding: 42px 0 34px; }
+  .site main .ag-about-intro h1 { font-size: clamp(30px, 8vw, 42px); margin: 17px 0; }
+  .site .ag-about-intro .ag-about-copy { font-size: 16px; line-height: 1.75; letter-spacing: 0; }
+  .site .ag-about-photos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-top: 26px; padding-bottom: 9px; scrollbar-width: thin; scrollbar-color: #a7b9ae transparent; }
+  .site .ag-about-photo { aspect-ratio: 4 / 3; border-radius: 16px; scroll-snap-align: start; animation: none; opacity: 1; transform: none; }
+  .site .ag-program-preview { padding: 38px 0; }
+  .site .ag-program-preview .section-heading-row { margin-bottom: 18px; }
+  .site .ag-program-preview .section-heading-row h2 { font-size: clamp(28px, 7.6vw, 36px); }
+  .site .ag-program-preview-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px 14px; }
+  .site .ag-program-preview-link { gap: 10px; padding: 8px 2px; }
+  .site .ag-program-preview-link:last-child { grid-column: 1/-1; width: calc((100% - 14px)/2); justify-self: center; }
+  .site .ag-program-preview-picture { width: min(100%,112px); }
+  .site .ag-program-preview-link span { font-size: 12px; line-height: 1.45; letter-spacing: .02em; }
+  .site .ag-home-impact { padding-block: 40px; }
+  .site .ag-home-impact .ag-impact-heading h2 { font-size: clamp(30px,8vw,40px); }
+  .site .ag-home-impact .ag-impact-heading p, .site .ag-home-impact .ag-impact-message p { font-size: 14px; line-height: 1.65; }
+  .site .ag-home-impact .ag-impact-panel { padding: 24px 18px; gap: 18px; border-radius: 18px; }
+  .site .ag-home-impact .ag-impact-message h3 { font-size: 28px; margin-bottom: 10px; }
+  .site .ag-home-impact .ag-impact-actions { max-width: none; }
+  .site .ag-home-impact .ag-impact-actions a { min-height: 48px; }
+
+  /* Legible, compact profile cards, two across on a phone. */
+  .site .leadership-section { padding: 44px 0; }
+  .site .leadership-heading { margin-bottom: 28px; }
+  .site .leadership-heading h2 { font-size: 31px; }
+  .site .leadership-heading p { font-size: 14px; }
+  .site .leadership-group-heading { font-size: 18px; margin-bottom: 16px; }
+  .site .leadership-grid { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: none; gap: 12px; }
+  .site .leadership-grid-board .leadership-person:last-child { grid-column: 1/-1; justify-self: center; width: calc((100% - 12px)/2); }
+  .site .leadership-founder { max-width: 220px; }
+  .site .leadership-person { padding: 7px; border-radius: 14px; }
+  .site .leadership-photo-frame { border-radius: 10px; }
+  .site .leadership-person-copy { padding: 11px 4px 8px; }
+  .site .leadership-person h3 { font-size: 14px; line-height: 1.35; margin-bottom: 5px; }
+  .site .leadership-person p { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+  .site .leadership-founder h3 { font-size: 16px; }
+  .site .leadership-founder p { font-size: 13px; }
+  .site .leadership-note { font-size: 12px; }
+  .site .vision-section { padding-block: 42px; }
+  .site .vision-grid { grid-template-columns: 1fr; gap: 28px; }
+  .site .vision-grid h2 { margin-top: 13px; font-size: 30px; }
+  .site .vision-grid p { margin-top: 12px; line-height: 1.75; }
+
+  /* Programme pages and gallery. */
+  .site .ag-program-timeline { padding: 34px 0 46px; }
+  .site .ag-program-timeline .ag-program-head { margin-bottom: 30px; }
+  .site .ag-program-timeline .ag-program-head h1 { font-size: clamp(34px,9vw,43px); margin: 9px 0 12px; }
+  .site .ag-program-head p { font-size: 14px; }
+  .site .ag-program-track { gap: 17px; }
+  .site .ag-program-timeline .ag-program-step { border-radius: 16px; padding: 17px; animation: none; opacity: 1; transform: none; scroll-margin-top: 12px; }
+  .site .ag-program-track::after { animation: none; }
+  .site .ag-program-number { width: 36px; height: 36px; margin-bottom: 12px; }
+  .site .ag-program-timeline .ag-program-step h2 { font-size: 21px; margin-bottom: 9px; }
+  .site .ag-program-step p, .site .ag-program-step li { font-size: 14px; }
+  .site .ag-program-step details { margin-top: 8px; }
+  .site .ag-program-step summary { padding: 12px 0 8px; min-height: 44px; font-size: 14px; }
+  .site .ag-program-timeline .ag-program-end { padding: 30px 18px; margin-top: 35px; border-radius: 18px; }
+  .site .ag-program-end h2 { font-size: 29px; }
+  .site .ag-gallery { padding: 32px 0 46px; }
+  .site .ag-gallery-heading { margin-bottom: 24px; }
+  .site .ag-gallery-heading h1 { font-size: clamp(34px,9vw,44px); }
+  .site .ag-gallery-feature { gap: 28px; margin-bottom: 35px; }
+  .site .ag-gallery-grid { gap: 30px; }
+  .site .ag-gallery .ag-gallery-photo, .site .ag-gallery .ag-gallery-real-photo, .site .ag-gallery-feature video { border-radius: 15px; }
+  .site .ag-gallery-feature figcaption, .site .ag-gallery-finding-block { padding-top: 14px; }
+  .site .ag-gallery .ag-gallery-finding { font-size: 20px; margin-bottom: 7px; }
+  .site .ag-gallery-finding-copy { font-size: 14px; line-height: 1.7; }
+  .site .ag-gallery-view { display: inline-flex; align-items: center; min-height: 44px; margin: 3px 0 0; }
+  .site .ag-lightbox { padding: 60px 12px 20px; }
+  .site .ag-lightbox-image { height: min(59svh,620px); }
+  .site .ag-lightbox-controls { gap: 10px; }
+  .site .ag-lightbox-controls button, .site .ag-lightbox-close { min-height: 44px; }
+  .site .ag-lightbox-close { right: 12px; top: max(12px, env(safe-area-inset-top)); }
+
+  /* Secondary pages and forms: natural reflow and iOS-friendly input sizes. */
+  .site .page-hero { padding: 32px 0 24px; }
+  .site .page-hero-grid { grid-template-columns: 1fr; gap: 20px; }
+  .site .page-hero h1 { font-size: clamp(32px,8.5vw,43px); margin: 13px 0; }
+  .site .page-hero p { font-size: 15px; line-height: 1.7; }
+  .site .page-hero-image { height: auto; aspect-ratio: 4 / 3; border-radius: 15px; overflow: hidden; }
+  .site :is(.content-columns,.governance-grid,.coverage-grid,.budget-grid,.contact-grid,.donation-layout,.detail-layout) { grid-template-columns: minmax(0,1fr); gap: 30px; }
+  .site .clinical-notice { margin-top: 22px; font-size: 13px; padding: 13px; }
+  .site .detail-aside { position: static; flex-direction: row; flex-wrap: wrap; border: 0; gap: 7px; padding: 0; }
+  .site .detail-aside .eyebrow { width: 100%; }
+  .site .detail-aside a { font-size: 12px; font-weight: 600; background: #eef3ee; color: #07543f; border-radius: 6px; padding: 10px; display: flex; align-items: center; min-height: 44px; }
+  .site .detail-body section { margin-bottom: 28px; padding-bottom: 25px; scroll-margin-top: 5px; }
+  .site .editorial-list li { font-size: 14px; line-height: 1.65; }
+  .site .accountability-grid { gap: 20px 14px; }
+  .site .accountability-grid h3 { font-size: 18px; }
+  .site .accountability-grid p { font-size: 13px; }
+  .site .involved-options, .site .resource-topics { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .site .involved-options h2 { font-size: 28px; }
+  .site .involved-options p { font-size: 14px; min-height: auto; }
+  .site .contact-grid h2 { font-size: 31px; }
+  .site .contact-form { gap: 9px; }
+  .site .contact-form .eyebrow { margin-bottom: 7px; }
+  .site .contact-form label { font-size: 13px; }
+  .site .contact-form :is(input:not([type=hidden]),select,textarea) { font-size: 16px; min-height: 48px; border-radius: 7px; }
+  .site .contact-form button { align-self: stretch; }
+  .site .form-notice, .site .form-feedback { font-size: 13px !important; }
+  .site .ag-donate-page { padding: 32px 16px 48px !important; }
+  .site .ag-donate-page h1 { font-size: 30px !important; }
+  .site .ag-donate-page :is(button,input:not([type=checkbox])) { min-height: 48px !important; font-size: 16px; border-radius: 7px !important; }
+  .site .ag-donate-page label { min-height: 44px; }
+  .site .ag-donate-page input[type=checkbox] { width: 20px; height: 20px; accent-color: #07543f; flex: none; }
+
+  /* Footer keeps its dark green appearance, with readable touch targets. */
+  .site .site-footer { padding-top: 34px; }
+  .site .footer-main { grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 22px 12px; padding-bottom: 28px; }
+  .site .footer-main > * { min-width: 0; }
+  .site .footer-brand, .site .footer-address { grid-column: 1/-1; }
+  .site .footer-brand .brand { margin-bottom: 10px; }
+  .site .footer-brand > p { margin: 0; font-size: 15px; }
+  .site .footer-links, .site .footer-address { gap: 1px; }
+  .site .footer-links .eyebrow, .site .footer-address .eyebrow { margin-bottom: 8px; }
+  .site .footer-links a, .site .footer-address a { display: flex; align-items: center; min-height: 44px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+  .site .footer-links a span { min-width: 0; overflow-wrap: anywhere; }
+  .site .footer-address p { font-size: 13px; margin-bottom: 5px; }
+  .site .footer-bottom { flex-direction: column; align-items: flex-start; gap: 5px; font-size: 11px; padding-block: 14px max(18px,env(safe-area-inset-bottom)); }
+}
+@media (max-width: 360px) {
+  .site .site-header { padding-inline: 10px; gap: 6px; }
+  .site .site-header .brand img { width: 40px; height: 40px; }
+  .site .mobile-header-actions { gap: 5px; }
+  .site .mobile-header-donate { padding-inline: 9px; }
+  .site .home-hero .hero-actions { grid-template-columns: 1fr; }
+  .site .footer-main { grid-template-columns: minmax(0,1fr); }
+  .site .footer-brand,.site .footer-address { grid-column: auto; }
+}
+@media (hover: none) {
+  .site .button:hover, .site .leadership-person:hover, .site .ag-program-preview-link:hover .ag-program-preview-picture { transform: none; }
+  .site .ag-gallery-photo:hover img { transform: none; }
+}
