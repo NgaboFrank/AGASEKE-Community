@@ -260,7 +260,7 @@ function LeadershipChart() {
     ['Frank Ngabo','Director of Information and Technology'],
   ]
   const initials = (name: string) => name.replace(/^(?:Dr\.?|Fr\.?)\s+/,'').split(' ').slice(0,2).map(s=>s[0]).join('')
-  const directorGeneral: [string, string, string?] = ['Bernard Iradukunda Habineza','Director General']
+  const directorGeneral: [string, string, string?] = ['Bernard Iradukunda Habineza','Director General','/team-bernard-iradukunda-habineza.webp']
   const renderPerson = ([name,role,photo]: [string,string,string?]) => <article className="leadership-person" key={name}>
     <div className="leadership-photo-frame">{photo?<Image src={photo} alt="" fill sizes="(max-width:520px) 85vw, (max-width:760px) 42vw, 310px" className="leadership-portrait"/>:<span className="leadership-monogram" aria-hidden="true">{initials(name)}</span>}</div>
     <div className="leadership-person-copy"><h3>{name}</h3><p>{role}</p></div>
