@@ -246,14 +246,20 @@ function AboutPage({ t, language }: { t: Copy; language: Language }) {
 }
 
 function LeadershipChart() {
-  const directors = [
-    ['Alice Niyonsenga','Director of Finance and Administration'],
-    ['Dr. Benoit Ndagijimana','Director of Mental Health Programs'],
-    ['Dr. Gilbert Musabyimana','Director of Creativity and Communication'],
-    ['Dr. Blaise Habineza Remera','Director of Community Outreach and Engagement'],
-    ['Pacifique Nshimiyumukiza','Director of Fundraising and Partnerships'],
-    ['Frank NGABO','Director of Information Technology'],
+  const board = [
+    ['Fr Gratien Kwihangana','Chair'],
+    ['Olivier Mizero','Vice Chair'],
+    ['Pacifique Nshimiyumukiza','Treasurer'],
   ]
+  const directors = [
+    ['Nicole Mpabuka Humura','Director of Finance and Administration'],
+    ['Benoit Ndagijimana','Director of Mental Health Programmes'],
+    ['Patrick Heri','Director of Creativity and Communication'],
+    ['Blaise Habineza','Director of Community Outreach and Engagement'],
+    ['Alice Niyonsenga','Director of Fundraising and Partnership'],
+    ['Frank Ngabo','Director of Information and Technology'],
+  ]
+  const initials = (name: string) => name.replace(/^(?:Dr\.?|Fr\.?)\s+/,'').split(' ').slice(0,2).map(s=>s[0]).join('')
   return <section className="leadership-section" aria-labelledby="leadership-title">
     <style>{`
       .leadership-section{background:#fff;padding:clamp(48px,7vw,96px) 0;color:#202820}
@@ -274,10 +280,15 @@ function LeadershipChart() {
       @media(max-width:760px){.leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(max-width:480px){.leadership-grid{grid-template-columns:1fr}}
     `}</style>
-    <div className="page-width"><div className="leadership-heading"><h2 id="leadership-title">Leadership &amp; Management</h2><p>Proposed executive management structure</p></div>
-    <div className="leadership-founder"><span className="leadership-monogram" aria-hidden="true">BH</span><h3>Dr. Bernard Habineza Iradukunda</h3><p>Director General</p></div>
+    <div className="page-width"><div className="leadership-heading"><h2 id="leadership-title">Leadership &amp; Management</h2><p>Board of Directors and Executive Management</p></div>
+    <section aria-labelledby="board-heading" style={{marginBottom:36}}>
+      <h3 id="board-heading" style={{fontSize:20,fontWeight:600,color:'#07543f',textAlign:'center',margin:'0 0 20px'}}>Board of Directors</h3>
+      <div className="leadership-grid" style={{borderTop:0,paddingTop:0}}>{board.map(([name,role])=><article className="leadership-person" key={name}><span className="leadership-monogram" aria-hidden="true">{initials(name)}</span><h3>{name}</h3><p>{role}</p></article>)}</div>
+    </section>
+    <h3 style={{fontSize:20,fontWeight:600,color:'#07543f',textAlign:'center',margin:'0 0 20px'}}>Executive Management</h3>
+    <div className="leadership-founder"><span className="leadership-monogram" aria-hidden="true">BI</span><h3>Bernard Iradukunda Habineza</h3><p>Director General</p></div>
     <div className="leadership-connector" aria-hidden="true"/>
-    <div className="leadership-grid">{directors.map(([name,role])=><article className="leadership-person" key={name}><span className="leadership-monogram" aria-hidden="true">{name.replace(/^Dr\. /,'').split(' ').slice(0,2).map(s=>s[0]).join('')}</span><h3>{name}</h3><p>{role}</p></article>)}</div>
+    <div className="leadership-grid">{directors.map(([name,role])=><article className="leadership-person" key={name}><span className="leadership-monogram" aria-hidden="true">{initials(name)}</span><h3>{name}</h3><p>{role}</p></article>)}</div>
     <p className="leadership-note">All departmental directors report to the Director General.</p></div>
   </section>
 }
