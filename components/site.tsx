@@ -307,9 +307,10 @@ function ProgramsPage({ t }: { t: Copy }) {
       .ag-program-step h3{font-family:inherit;color:#202820;font-size:15px;margin:18px 0 8px}
       .ag-program-step ul{list-style:disc;padding-left:20px}
       .ag-program-step li{margin-bottom:5px}
-      .ag-program-timeline .ag-program-end{max-width:1000px;margin:80px auto 0;text-align:center;border:1px solid #dfe7e1;border-radius:24px;background:#fff;padding:48px 24px}
-      .ag-program-end h2{font-family:inherit;color:#202820;font-size:clamp(28px,4vw,48px);margin-bottom:14px}
-      .ag-program-end p{color:#526158;max-width:650px;margin:0 auto 24px}
+      .ag-program-timeline .ag-program-end{max-width:1000px;margin:80px auto 0;text-align:center;border-radius:24px;background:#142e25;padding:48px 24px}
+      .ag-program-end h2{font-family:inherit;color:white;font-size:clamp(28px,4vw,48px);margin-bottom:14px}
+      .site main .ag-program-end h2 .ag-editorial-accent{color:#e9c66d}
+      .ag-program-end p{color:#c0d0c7;max-width:650px;margin:0 auto 24px}
       @supports(animation-timeline:view()){ @media(prefers-reduced-motion:no-preference){.ag-program-track:after{animation:ag-track-fill linear both;animation-timeline:view();animation-range:entry 0% exit 100%}.ag-program-step{animation:ag-step-in linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}}
       @keyframes ag-track-fill{from{transform:translateX(-50%) scaleY(0)}to{transform:translateX(-50%) scaleY(1)}}
       @keyframes ag-step-in{from{opacity:.35;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
