@@ -477,7 +477,7 @@ function ContactPage({ email, setEmail, formMessage, setFormMessage }: { t: Copy
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState(false)
   return <main>
-    <PageHero eyebrow="CONTACT" title="Contact AGASEKE Community" description="Connect with us about community support, partnerships or volunteering." image="/community-gathering.png" alt="Community members gathering together" />
+    <PageHero eyebrow="CONTACT" title="Contact AGASEKE Community" description="Connect with us about community support, partnerships or volunteering." />
     <section className="section-space page-width contact-grid">
       <div>
         <span className="eyebrow">HEADQUARTERS</span>
@@ -601,7 +601,7 @@ function AdminPanel({ title, label }: { title: string; label: string }) { return
 
 function FinalCta({ t }: { t: Copy }) { return <section className="final-cta"><div className="page-width final-cta-inner"><span className="eyebrow light"><Tr>A SHARED FUTURE</Tr></span><h2><EditorialTitle text={t.noOne}/></h2><p>{t.cta}</p><div className="hero-actions"><Link href="/donate" className="button button-gold">{t.donate}<ArrowUpRight /></Link><a href="/get-involved#ways-to-help" className="button button-outline-dark">{t.involvedTitle}<ArrowRight aria-hidden="true"/></a></div></div></section> }
 
-function PageHero({ eyebrow, title, description, image, alt }: { eyebrow: string; title: string; description: string; image: string; alt: string }) { return <section className="page-hero"><div className="page-width page-hero-grid"><div><span className="eyebrow"><Tr>{eyebrow}</Tr></span><h1><EditorialTitle text={title}/></h1><p><Tr>{description}</Tr></p></div><div className="page-hero-image"><Image src={image} alt={alt} fill priority sizes="(max-width: 800px) 100vw, 45vw" className="cover-image" /><span className="image-disclosure"><Tr>Illustrative image · not a programme photograph</Tr></span></div></div></section> }
+function PageHero({ eyebrow, title, description, image, alt }: { eyebrow: string; title: string; description: string; image?: string; alt?: string }) { return <section className="page-hero"><div className={image ? "page-width page-hero-grid" : "page-width"}><div><span className="eyebrow"><Tr>{eyebrow}</Tr></span><h1><EditorialTitle text={title}/></h1><p><Tr>{description}</Tr></p></div>{image && <div className="page-hero-image"><Image src={image} alt={alt ?? ''} fill priority sizes="(max-width: 800px) 100vw, 45vw" className="cover-image" /><span className="image-disclosure"><Tr>Illustrative image · not a programme photograph</Tr></span></div>}</div></section> }
 
 function InvolveCard({ href, number, title, description }: { href: string; number: string; title: string; description: string }) { return <Link href={href} className="involve-card"><span>{number}</span><h3>{title}</h3><p>{description}</p><ArrowUpRight aria-hidden="true" /></Link> }
 
