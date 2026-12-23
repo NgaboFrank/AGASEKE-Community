@@ -251,8 +251,8 @@ function LeadershipChart() {
     ['Olivier Mizero','Vice Chair'],
     ['Pacifique Nshimiyumukiza','Treasurer'],
   ]
-  const directors = [
-    ['Nicole Mpabuka Humura','Director of Finance and Administration'],
+  const directors: Array<[string, string, string?]> = [
+    ['Nicole Mpabuka HUMURA','Director of Finance and Administration','/team-nicole-mpabuka-humura.webp'],
     ['Benoit Ndagijimana','Director of Mental Health Programmes'],
     ['Patrick Heri','Director of Creativity and Communication'],
     ['Blaise Habineza','Director of Community Outreach and Engagement'],
@@ -270,6 +270,7 @@ function LeadershipChart() {
       .leadership-founder h3{color:#07543f;font-family:inherit;font-size:23px;margin:12px 0 8px}
       .leadership-founder p{color:#526158;font-size:14px;margin:0}
       .leadership-monogram{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#e8d4a0;color:#07543f;font-size:19px;font-weight:700;margin:auto}
+      .leadership-portrait{display:block;width:58px;height:58px;margin:auto;border-radius:50%;object-fit:cover;object-position:center 32%;background:#f5f5f5}
       .leadership-connector{height:36px;width:1px;background:#a8b9ad;margin:auto}
       .leadership-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid #a8b9ad;padding-top:24px}
       .leadership-person{background:white;border:1px solid #e2e7df;border-radius:14px;padding:24px 18px;text-align:center;transition:transform .2s,border-color .2s}
@@ -288,7 +289,7 @@ function LeadershipChart() {
     <h3 style={{fontSize:20,fontWeight:600,color:'#07543f',textAlign:'center',margin:'0 0 20px'}}>Executive Management</h3>
     <div className="leadership-founder"><span className="leadership-monogram" aria-hidden="true">BI</span><h3>Bernard Iradukunda Habineza</h3><p>Director General</p></div>
     <div className="leadership-connector" aria-hidden="true"/>
-    <div className="leadership-grid">{directors.map(([name,role])=><article className="leadership-person" key={name}><span className="leadership-monogram" aria-hidden="true">{initials(name)}</span><h3>{name}</h3><p>{role}</p></article>)}</div>
+    <div className="leadership-grid">{directors.map(([name,role,photo])=><article className="leadership-person" key={name}>{photo?<Image src={photo} alt="" width={116} height={116} className="leadership-portrait"/>:<span className="leadership-monogram" aria-hidden="true">{initials(name)}</span>}<h3>{name}</h3><p>{role}</p></article>)}</div>
     <p className="leadership-note">All departmental directors report to the Director General.</p></div>
   </section>
 }
