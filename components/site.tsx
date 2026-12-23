@@ -246,7 +246,7 @@ function AboutPage({ t, language }: { t: Copy; language: Language }) {
 }
 
 function LeadershipChart() {
-  const board = [
+  const board: Array<[string, string, string?]> = [
     ['Fr Gratien Kwihangana','Chair'],
     ['Olivier Mizero','Vice Chair'],
     ['Pacifique Nshimiyumukiza','Treasurer'],
@@ -260,36 +260,45 @@ function LeadershipChart() {
     ['Frank Ngabo','Director of Information and Technology'],
   ]
   const initials = (name: string) => name.replace(/^(?:Dr\.?|Fr\.?)\s+/,'').split(' ').slice(0,2).map(s=>s[0]).join('')
+  const directorGeneral: [string, string, string?] = ['Bernard Iradukunda Habineza','Director General']
+  const renderPerson = ([name,role,photo]: [string,string,string?]) => <article className="leadership-person" key={name}>
+    <div className="leadership-photo-frame">{photo?<Image src={photo} alt="" fill sizes="(max-width:520px) 85vw, (max-width:760px) 42vw, 310px" className="leadership-portrait"/>:<span className="leadership-monogram" aria-hidden="true">{initials(name)}</span>}</div>
+    <div className="leadership-person-copy"><h3>{name}</h3><p>{role}</p></div>
+  </article>
   return <section className="leadership-section" aria-labelledby="leadership-title">
     <style>{`
       .leadership-section{background:#fff;padding:clamp(48px,7vw,96px) 0;color:#202820}
-      .leadership-heading{text-align:center;margin:0 auto 36px;max-width:680px}
+      .leadership-section>.page-width{max-width:1000px}
+      .leadership-heading{text-align:center;margin:0 auto 40px;max-width:680px}
       .leadership-heading h2{font-size:clamp(30px,4vw,48px);line-height:1.15;margin:0 0 12px}
       .leadership-heading p{font-size:15px;color:#526158}
-      .leadership-founder{max-width:420px;margin:auto;background:#fff;border:1px solid #dfe7e1;color:#202820;text-align:center;padding:32px 24px;border-radius:18px}
-      .leadership-founder h3{color:#07543f;font-family:inherit;font-size:23px;margin:12px 0 8px}
-      .leadership-founder p{color:#526158;font-size:14px;margin:0}
-      .leadership-monogram{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#e8d4a0;color:#07543f;font-size:19px;font-weight:700;margin:auto}
-      .leadership-portrait{display:block;width:58px;height:58px;margin:auto;border-radius:50%;object-fit:cover;object-position:center 32%;background:#f5f5f5}
-      .leadership-connector{height:36px;width:1px;background:#a8b9ad;margin:auto}
-      .leadership-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid #a8b9ad;padding-top:24px}
-      .leadership-person{background:white;border:1px solid #e2e7df;border-radius:14px;padding:24px 18px;text-align:center;transition:transform .2s,border-color .2s}
-      .leadership-person:hover{transform:translateY(-3px);border-color:#bca15a}
-      .leadership-person h3{font-family:inherit;font-size:18px;line-height:1.35;margin:14px 0 8px;color:#07543f}
+      .leadership-group-heading{font-size:20px;font-weight:600;color:#07543f;text-align:center;margin:0 0 22px}
+      .leadership-founder{width:min(100%,320px);margin:auto}
+      .leadership-photo-frame{position:relative;aspect-ratio:1 / 1;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:#eef3ee}
+      .leadership-portrait{object-fit:cover;object-position:center 32%}
+      .leadership-monogram{display:grid;place-items:center;width:clamp(72px,9vw,104px);aspect-ratio:1;border-radius:50%;background:#e8d4a0;color:#07543f;font-size:clamp(24px,3vw,32px);font-weight:650}
+      .leadership-connector{height:32px;width:1px;background:#c5d2c9;margin:auto}
+      .leadership-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid #dfe7e1;padding-top:24px}
+      .leadership-grid-board{border-top:0;padding-top:0}
+      .leadership-person{min-width:0;background:#fff;border:1px solid #e2e7df;border-radius:20px;padding:11px;text-align:left;transition:transform .2s,border-color .2s;display:flex;flex-direction:column;height:100%}
+      .leadership-person:hover{transform:translateY(-2px);border-color:#bca15a}
+      .leadership-person-copy{padding:15px 9px 12px;flex:1}
+      .leadership-person h3{font-family:inherit;font-size:17px;line-height:1.35;margin:0 0 6px;color:#07543f;font-weight:700;overflow-wrap:anywhere}
       .leadership-person p{font-size:14px;line-height:1.55;color:#526158;margin:0}
       .leadership-note{text-align:center;color:#526158;font-size:13px;margin-top:24px}
-      @media(max-width:760px){.leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-      @media(max-width:480px){.leadership-grid{grid-template-columns:1fr}}
+      @media(max-width:760px){.leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.leadership-person{padding:9px}.leadership-person-copy{padding:12px 6px 9px}.leadership-person h3{font-size:16px}}
+      @media(max-width:520px){.leadership-grid{grid-template-columns:1fr;max-width:340px;margin:auto}.leadership-founder{max-width:340px;width:100%}}
+      @media(prefers-reduced-motion:reduce){.leadership-person{transition:none}.leadership-person:hover{transform:none}}
     `}</style>
     <div className="page-width"><div className="leadership-heading"><h2 id="leadership-title">Leadership &amp; Management</h2><p>Board of Directors and Executive Management</p></div>
     <section aria-labelledby="board-heading" style={{marginBottom:36}}>
-      <h3 id="board-heading" style={{fontSize:20,fontWeight:600,color:'#07543f',textAlign:'center',margin:'0 0 20px'}}>Board of Directors</h3>
-      <div className="leadership-grid" style={{borderTop:0,paddingTop:0}}>{board.map(([name,role])=><article className="leadership-person" key={name}><span className="leadership-monogram" aria-hidden="true">{initials(name)}</span><h3>{name}</h3><p>{role}</p></article>)}</div>
+      <h3 id="board-heading" className="leadership-group-heading">Board of Directors</h3>
+      <div className="leadership-grid leadership-grid-board">{board.map(renderPerson)}</div>
     </section>
-    <h3 style={{fontSize:20,fontWeight:600,color:'#07543f',textAlign:'center',margin:'0 0 20px'}}>Executive Management</h3>
-    <div className="leadership-founder"><span className="leadership-monogram" aria-hidden="true">BI</span><h3>Bernard Iradukunda Habineza</h3><p>Director General</p></div>
+    <h3 className="leadership-group-heading">Executive Management</h3>
+    <div className="leadership-founder">{renderPerson(directorGeneral)}</div>
     <div className="leadership-connector" aria-hidden="true"/>
-    <div className="leadership-grid">{directors.map(([name,role,photo])=><article className="leadership-person" key={name}>{photo?<Image src={photo} alt="" width={116} height={116} className="leadership-portrait"/>:<span className="leadership-monogram" aria-hidden="true">{initials(name)}</span>}<h3>{name}</h3><p>{role}</p></article>)}</div>
+    <div className="leadership-grid">{directors.map(renderPerson)}</div>
     <p className="leadership-note">All departmental directors report to the Director General.</p></div>
   </section>
 }
