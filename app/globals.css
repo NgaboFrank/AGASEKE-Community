@@ -459,3 +459,44 @@ h2 { font-size: clamp(34px, 4.2vw, 54px); line-height: 1.12; }
 .simple-home .program-card-image .cover-image { inset: 12% 5% 6% 15% !important; width: 80% !important; height: 82% !important; border: 4px solid #d9ae43; border-radius: 50%; object-fit: cover; }
 .simple-home .program-index { display: none; }
 .simple-home .program-card-copy p, .simple-home .programs-section .section-intro { color: #526158; }
+
+
+/* A softly flowing, brand-coloured air effect behind the public content.
+   The layer never covers photos, buttons, text or the photo viewer. */
+.site {
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+}
+.site::before {
+  content: "";
+  position: fixed;
+  inset: -24%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 19% at 48% 39%, transparent 17%, rgba(7, 84, 63, .075) 35%, rgba(7, 84, 63, .025) 56%, transparent 76%),
+    radial-gradient(ellipse 76% 18% at 57% 57%, rgba(7, 84, 63, .095) 0%, rgba(7, 84, 63, .034) 39%, transparent 75%),
+    radial-gradient(ellipse 67% 17% at 42% 69%, rgba(221, 165, 40, .075) 0%, rgba(221, 165, 40, .027) 40%, transparent 78%),
+    radial-gradient(ellipse 48% 30% at 15% 15%, rgba(7, 84, 63, .04), transparent 82%);
+  transform: translate3d(-5%, -3%, 0) rotate(-29deg);
+  animation: ag-breeze-flow 20s ease-in-out infinite alternate;
+}
+@keyframes ag-breeze-flow {
+  0% { transform: translate3d(-5%, -3%, 0) rotate(-29deg) scale(1.02); }
+  34% { transform: translate3d(4%, -6%, 0) rotate(-20deg) scale(1.07); }
+  68% { transform: translate3d(6%, 4%, 0) rotate(-34deg) scale(1.03); }
+  100% { transform: translate3d(-3%, 6%, 0) rotate(-24deg) scale(1.08); }
+}
+/* Only page-sized light surfaces are transparent; cards and media stay solid. */
+.site > main:not(.admin-page),
+.site main :is(.ag-about-intro, .ag-home-impact, .leadership-section, .programs-section, .page-hero, .vision-section, .governance-band, .coverage-section, .budget-band, .target-band, .faith-section, .involve-section, .reports-band, .final-cta) {
+  background-color: transparent;
+}
+.site main .final-cta::before { display: none; }
+@media (max-width: 680px) {
+  .site::before { inset: -18%; animation-duration: 24s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site::before { animation: none; transform: rotate(-26deg) scale(1.05); }
+}

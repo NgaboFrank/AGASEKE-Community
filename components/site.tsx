@@ -556,7 +556,7 @@ function DonatePage({ t }: { t: Copy }) {
   const [notice, setNotice] = useState(false)
   const valid = Number(amount === 'other' ? custom : amount) > 0
   const choice = (label: string, selected: boolean, action: () => void) => <button type="button" aria-pressed={selected} onClick={() => { action(); setNotice(false) }} style={{flex:1, minHeight:45, border:'1px solid #17483b', borderRadius:4, background:selected?'#e2eee8':'#fff', color:'#173b31', fontWeight:600, cursor:'pointer'}}>{label}</button>
-  return <main style={{background:'#fff',color:'#202820',padding:'56px 20px 72px'}}>
+  return <main style={{background:'transparent',color:'#202820',padding:'56px 20px 72px'}}>
     <div style={{maxWidth:380,margin:'0 auto',fontFamily:'inherit'}}>
       <h1 style={{fontFamily:'inherit',fontSize:26,lineHeight:1.25,fontWeight:700,margin:'0 0 14px'}}>Support <em className="ag-editorial-accent" style={{color:"#07543f"}}>AGASEKE Community</em></h1>
       <p style={{fontSize:15,lineHeight:1.65,margin:'0 0 16px'}}>Your support can help address barriers to mental healthcare, transport, family support, education and sustainable livelihoods.</p>
