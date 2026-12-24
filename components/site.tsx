@@ -262,7 +262,7 @@ function AboutPage({ t, language }: { t: Copy; language: Language }) {
 function LeadershipChart() {
   const board: Array<[string, string, string?]> = [
     ['Fr Gratien Kwihangana','Chair'],
-    ['Olivier Mizero','Vice Chair'],
+    ['Olivier Niyonshuti Mizero','Vice Chair','/team-olivier-niyonshuti-mizero.webp'],
     ['Pacifique Nshimiyumukiza','Treasurer'],
   ]
   const directors: Array<[string, string, string?]> = [
